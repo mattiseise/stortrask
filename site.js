@@ -131,9 +131,12 @@
     });
     trailMap.attributionControl.setPrefix(false);
 
-    L.tileLayer('https://tiles.kartat.kapsi.fi/taustakartta/{z}/{x}/{y}.jpg', {
-      maxZoom: 18,
-      attribution: 'Reitti © <a href="https://www.luontoon.fi/fi/reitit/stortrask-vaativa-esteeton-reitti-vantaa-191974" target="_blank" rel="noopener">Metsähallitus</a> · Kartta © <a href="https://www.maanmittauslaitos.fi/" target="_blank" rel="noopener">Maanmittauslaitos</a>'
+    // Taustakartta: OpenStreetMap (ei vaadi API-avainta). Halutessasi MML:n
+    // taustakartan: hae ilmainen avain avoin-karttakuva.maanmittauslaitos.fi
+    // ja vaihda URL — ks. README "Kartta".
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: 'Reitti © <a href="https://www.luontoon.fi/fi/reitit/stortrask-vaativa-esteeton-reitti-vantaa-191974" target="_blank" rel="noopener">Metsähallitus</a> · Kartta © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(trailMap);
 
     // Lammen kiertävät pitkospuut (ohut katkoviiva)
