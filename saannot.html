@@ -55,9 +55,23 @@
         <li role="option" data-theme-name="iltahamara"><span class="swatch" style="--sw:#1a2420"></span>Iltahämärä</li>
       </ul>
     </div>
-    <a class="btn" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="buy_short">Osta lupa</a>
+    <a class="btn nav-buy" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="buy_short">Osta lupa</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" data-i18n-aria="menu_aria" aria-label="Valikko"><i></i><i></i><i></i></button>
   </div>
 </nav>
+
+<!-- Mobiilivalikko (drawer) -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-scrim"></div>
+  <nav aria-label="Mobiilivalikko">
+    <a href="index.html#lampi" data-i18n="nav_lampi">Lampi</a>
+    <a href="index.html#luvat" data-i18n="nav_luvat">Luvat ja hinnat</a>
+    <a href="saannot.html" data-i18n="nav_saannot">Säännöt</a>
+    <a href="index.html#saapuminen" data-i18n="nav_saapuminen">Saapuminen</a>
+    <a href="index.html#yhteys" data-i18n="nav_yhteys">Yhteystiedot</a>
+    <a class="btn" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="m_title">Osta kalastuslupa</a>
+  </nav>
+</div>
 
 <header class="rules-head">
   <div class="wrap">
@@ -115,6 +129,12 @@
     <p class="footer-copy">© 2026 Storträsk · <a href="mailto:seise@seise.org">Matti Seise</a> · <a href="https://www.seise.org" target="_blank" rel="noopener">www.seise.org</a></p>
   </div>
 </footer>
+
+<!-- Mobiilin kiinteä osta-palkki -->
+<div class="mobile-cta" id="mobile-cta">
+  <span class="mc-label"><span class="mc-dot"></span><span data-i18n="chip2">Lupa 16 € / 2 kalaa</span></span>
+  <a class="btn" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="buy_short">Osta lupa</a>
+</div>
 
 <!-- Lupamodaali -->
 <div class="modal-root" id="permit-modal" aria-hidden="true">

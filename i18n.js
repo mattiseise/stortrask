@@ -8,6 +8,10 @@
   window.STORTRASK_I18N = {
 
   fi: {
+    menu_aria: 'Valikko',
+    map_fire_n: 'Tulipaikka ja keittokatos · pohjoisranta',
+    map_fire_s: 'Tulipaikka · eteläranta',
+    map_wc: 'Käymälät',
     map_parking: 'Pysäköinti · Tasakalliontie',
     map_rest: 'Taukopaikka ja tulipaikat',
     hero_credit: 'Kuva: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -68,7 +72,7 @@
     saap_lede: 'Lampi sijaitsee Sipoonkorven kansallispuistossa Vantaan ja Sipoon rajamailla. Perille johtaa leveä, sorastettu esteetön reitti metsän halki. Reitillä on loivia mäkiä, joten pyörätuolilla liikkuvalle suositellaan avustajaa.',
     s1t: 'Pysäköi Tasakalliontien alkuun', s1p: 'Parkkipaikka sijaitsee Tasakalliontien alussa Vantaalla.',
     s2t: 'Etsi ilmoitustaulu', s2p: 'Reitti lammelle alkaa ilmoitustaulun luota.',
-    s3t: 'Kävele sorareittiä lammelle', s3p: 'Rannan taukopaikalla voi syödä eväitä ja ihailla erämaisia näkymiä.',
+    s3t: 'Kävele sorareittiä lammelle', s3p: 'Rannan taukopaikalla voi syödä eväitä ja ihailla erämaisia näkymiä. Alueella on kaksi käymälää.',
     s4t: 'Kierrä lampi ja etsi oma apajasi', s4p: 'Koko lammen rantaviiva on kalastettavissa. Kalat liikkuvat aktiivisesti, joten paikan vaihtaminen kannattaa usein. Pitkospuut helpottavat lammen kiertämistä ja uusien ottipaikkojen löytämistä.',
     maps_btn: 'Avaa Google Maps', route_btn: 'Reittikuvaus – Luontoon.fi',
     map_caption: 'Esteetön reitti pysäköintialueelta lammelle · pitkospuut kiertävät lammen',
@@ -88,6 +92,10 @@
   },
 
   en: {
+    menu_aria: 'Menu',
+    map_fire_n: 'Campfire site and cooking shelter · north shore',
+    map_fire_s: 'Campfire site · south shore',
+    map_wc: 'Toilets',
     map_parking: 'Parking · Tasakalliontie',
     map_rest: 'Rest area and campfire sites',
     hero_credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -148,7 +156,7 @@
     saap_lede: 'The pond lies in Sipoonkorpi National Park on the border of Vantaa and Sipoo. A wide, gravelled accessible trail leads through the forest. There are gentle hills along the way, so wheelchair users are advised to bring an assistant.',
     s1t: 'Park at the start of Tasakalliontie', s1p: 'The car park is at the start of Tasakalliontie in Vantaa.',
     s2t: 'Find the notice board', s2p: 'The trail to the pond starts by the notice board.',
-    s3t: 'Walk the gravel trail to the pond', s3p: 'At the lakeside rest spot you can have a picnic and admire the wilderness views.',
+    s3t: 'Walk the gravel trail to the pond', s3p: 'At the lakeside rest area you can have a picnic and admire the wilderness views. There are two toilets in the area.',
     s4t: 'Loop the pond and find your spot', s4p: 'The entire shoreline of the pond is fishable. The fish move actively, so changing spots often pays off. The duckboards make it easy to walk around the pond and find new productive spots.',
     maps_btn: 'Open Google Maps', route_btn: 'Trail details – Luontoon.fi',
     map_caption: 'Accessible trail from the parking area to the pond · duckboards circle the pond',
@@ -168,6 +176,10 @@
   },
 
   sv: {
+    menu_aria: 'Meny',
+    map_fire_n: 'Eldplats och kokskjul · norra stranden',
+    map_fire_s: 'Eldplats · södra stranden',
+    map_wc: 'Toaletter',
     map_parking: 'Parkering · Tasakalliontie',
     map_rest: 'Rastplats och eldplatser',
     hero_credit: 'Foto: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.sv" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -228,7 +240,7 @@
     saap_lede: 'Träsket ligger i Sibbo storskogs nationalpark på gränsen mellan Vanda och Sibbo. En bred, grusad och tillgänglig led går genom skogen. Leden har svaga backar, så rullstolsburna rekommenderas ta med en assistent.',
     s1t: 'Parkera i början av Tasakalliontie', s1p: 'Parkeringen ligger i början av Tasakalliontie i Vanda.',
     s2t: 'Leta upp anslagstavlan', s2p: 'Leden till träsket börjar vid anslagstavlan.',
-    s3t: 'Gå grusleden fram till träsket', s3p: 'Vid rastplatsen på stranden kan du äta matsäck och njuta av ödemarksvyerna.',
+    s3t: 'Gå grusleden fram till träsket', s3p: 'Vid rastplatsen på stranden kan du äta matsäck och beundra vildmarksvyerna. Det finns två toaletter i området.',
     s4t: 'Gå runt träsket och hitta din plats', s4p: 'Hela dammens strandlinje går att fiska. Fisken rör sig aktivt, så det lönar sig ofta att byta plats. Spängerna gör det lätt att gå runt dammen och hitta nya huggplatser.',
     maps_btn: 'Öppna Google Maps', route_btn: 'Ledbeskrivning – Luontoon.fi',
     map_caption: 'Tillgänglig led från parkeringen till dammen · spänger runt dammen',
@@ -248,6 +260,10 @@
   },
 
   et: {
+    menu_aria: 'Menüü',
+    map_fire_n: 'Lõkke- ja keedukoht · põhjakallas',
+    map_fire_s: 'Lõkkekoht · lõunakallas',
+    map_wc: 'Käimlad',
     map_parking: 'Parkla · Tasakalliontie',
     map_rest: 'Puhkekoht ja lõkkekohad',
     hero_credit: 'Foto: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.et" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -308,7 +324,7 @@
     saap_lede: 'Tiik asub Sipoonkorpi rahvuspargis Vantaa ja Sipoo piiril. Kohale viib lai kruusakattega ligipääsetav rada läbi metsa. Rajal on laugeid tõuse, seega ratastooliga liikujale soovitatakse abilist.',
     s1t: 'Pargi Tasakalliontie algusesse', s1p: 'Parkla asub Tasakalliontie alguses Vantaal.',
     s2t: 'Leia teadetetahvel', s2p: 'Rada tiigi juurde algab teadetetahvli juurest.',
-    s3t: 'Kõnni kruusarada mööda tiigini', s3p: 'Kalda puhkekohas saab einestada ja nautida ürgloodust.',
+    s3t: 'Kõnni kruusarada mööda tiigini', s3p: 'Kaldal asuvas puhkekohas saab einestada ja nautida ürgseid vaateid. Alal on kaks käimlat.',
     s4t: 'Tee tiigile ring peale ja leia oma püügikoht', s4p: 'Kogu tiigi kaldajoon on kalastatav. Kalad liiguvad aktiivselt, mistõttu tasub sageli kohta vahetada. Laudteed teevad tiigi ümber liikumise ja uute püügikohtade leidmise lihtsaks.',
     maps_btn: 'Ava Google Maps', route_btn: 'Raja kirjeldus – Luontoon.fi',
     map_caption: 'Ligipääsetav rada parklast tiigini · laudteed ümbritsevad tiiki',
@@ -328,6 +344,10 @@
   },
 
   ru: {
+    menu_aria: 'Меню',
+    map_fire_n: 'Костровище и навес для готовки · северный берег',
+    map_fire_s: 'Костровище · южный берег',
+    map_wc: 'Туалеты',
     map_parking: 'Парковка · Tasakalliontie',
     map_rest: 'Место отдыха и костровища',
     hero_credit: 'Фото: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -388,7 +408,7 @@
     saap_lede: 'Пруд находится в национальном парке Сипоонкорпи на границе Вантаа и Сипоо. К нему ведёт широкая гравийная безбарьерная тропа через лес. На пути есть пологие подъёмы, поэтому людям в инвалидной коляске рекомендуется помощник.',
     s1t: 'Припаркуйтесь в начале Tasakalliontie', s1p: 'Парковка находится в начале улицы Tasakalliontie в Вантаа.',
     s2t: 'Найдите информационный стенд', s2p: 'Тропа к пруду начинается у информационного стенда.',
-    s3t: 'Идите по гравийной тропе к пруду', s3p: 'На стоянке у берега можно перекусить и полюбоваться дикой природой.',
+    s3t: 'Идите по гравийной тропе к пруду', s3p: 'На прибрежной стоянке можно перекусить и полюбоваться дикой природой. На территории есть два туалета.',
     s4t: 'Обойдите пруд и найдите своё место', s4p: 'Ловить можно по всей береговой линии пруда. Рыба активно перемещается, поэтому часто стоит менять место. Деревянные настилы облегчают обход пруда и поиск новых уловистых мест.',
     maps_btn: 'Открыть Google Maps', route_btn: 'Описание тропы – Luontoon.fi',
     map_caption: 'Доступный маршрут от парковки до пруда · настилы вокруг пруда',
@@ -408,6 +428,10 @@
   },
 
   uk: {
+    menu_aria: 'Меню',
+    map_fire_n: 'Вогнище та навіс для готування · північний берег',
+    map_fire_s: 'Вогнище · південний берег',
+    map_wc: 'Туалети',
     map_parking: 'Парковка · Tasakalliontie',
     map_rest: 'Місце відпочинку та вогнища',
     hero_credit: 'Фото: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -468,7 +492,7 @@
     saap_lede: 'Ставок розташований у національному парку Сіпоонкорпі на межі Вантаа та Сіпоо. До нього веде широка гравійна безбар\u2019єрна стежка через ліс. На шляху є пологі підйоми, тож людям на візку радимо помічника.',
     s1t: 'Припаркуйтеся на початку Tasakalliontie', s1p: 'Парковка — на початку вулиці Tasakalliontie у Вантаа.',
     s2t: 'Знайдіть інформаційний стенд', s2p: 'Стежка до ставка починається біля інформаційного стенда.',
-    s3t: 'Ідіть гравійною стежкою до ставка', s3p: 'На береговій стоянці можна перекусити й помилуватися дикою природою.',
+    s3t: 'Ідіть гравійною стежкою до ставка', s3p: 'На прибережній стоянці можна перекусити й помилуватися дикою природою. На території є два туалети.',
     s4t: 'Обійдіть ставок і знайдіть своє місце', s4p: 'Ловити можна вздовж усієї берегової лінії ставка. Риба активно переміщується, тож часто варто змінювати місце. Дерев\'яні настили полегшують обхід ставка та пошук нових кльових місць.',
     maps_btn: 'Відкрити Google Maps', route_btn: 'Опис стежки – Luontoon.fi',
     map_caption: 'Доступний маршрут від парковки до ставка · настили навколо ставка',
@@ -488,6 +512,10 @@
   },
 
   ar: {
+    menu_aria: 'القائمة',
+    map_fire_n: 'موقع نار ومظلة طهي · الشاطئ الشمالي',
+    map_fire_s: 'موقع نار · الشاطئ الجنوبي',
+    map_wc: 'دورات المياه',
     map_parking: 'موقف السيارات · Tasakalliontie',
     map_rest: 'استراحة ومواقع النار',
     hero_credit: 'الصورة: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
@@ -548,7 +576,7 @@
     saap_lede: 'تقع البحيرة في منتزه سيبونكوربي الوطني على حدود فانتا وسيبو. يقود إليها مسار عريض مفروش بالحصى وميسّر عبر الغابة. في الطريق مرتفعات خفيفة، لذا يُنصح مستخدمو الكراسي المتحركة بمرافق.',
     s1t: 'اركن السيارة في بداية شارع Tasakalliontie', s1p: 'يقع الموقف في بداية شارع Tasakalliontie في فانتا.',
     s2t: 'ابحث عن لوحة الإعلانات', s2p: 'يبدأ المسار إلى البحيرة عند لوحة الإعلانات.',
-    s3t: 'امشِ على مسار الحصى حتى البحيرة', s3p: 'في استراحة الشاطئ يمكنك تناول وجبة خفيفة والاستمتاع بالمناظر البرية.',
+    s3t: 'امشِ على مسار الحصى حتى البحيرة', s3p: 'في استراحة الشاطئ يمكنك تناول وجبة خفيفة والاستمتاع بالمناظر البرية. توجد في المنطقة دورتا مياه.',
     s4t: 'طُف حول البحيرة واعثر على مكانك', s4p: 'يمكن الصيد على طول الخط الساحلي للبحيرة بأكمله. تتحرك الأسماك بنشاط، لذا غالبًا ما يُجدي تغيير الموقع. وتسهّل الممرات الخشبية الدوران حول البحيرة والعثور على مواقع صيد جديدة.',
     maps_btn: 'افتح خرائط Google', route_btn: 'وصف المسار – Luontoon.fi',
     map_caption: 'مسار ميسّر من موقف السيارات إلى البحيرة · ممرات خشبية حول البحيرة',

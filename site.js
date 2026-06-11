@@ -114,6 +114,39 @@
     });
   }
 
+  /* ---------- Mobiilivalikko (drawer) ---------- */
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  if (burger && drawer) {
+    var toggleMenu = function (on) {
+      var open = document.body.classList.toggle('menu-open', on);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    burger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu(!document.body.classList.contains('menu-open'));
+    });
+    drawer.addEventListener('click', function (e) {
+      if (e.target.classList.contains('drawer-scrim') || e.target.closest('a')) toggleMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') toggleMenu(false);
+    });
+  }
+
+  /* ---------- Mobiilin kiinteä osta-palkki ---------- */
+  var mobileCta = document.getElementById('mobile-cta');
+  if (mobileCta) {
+    var ctaScroll = function () {
+      var past = window.scrollY > window.innerHeight * 0.7;
+      var nearEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 300;
+      mobileCta.classList.toggle('show', past && !nearEnd);
+    };
+    window.addEventListener('scroll', ctaScroll, { passive: true });
+    ctaScroll();
+  }
+
   /* ---------- Reittikartta (Leaflet + MML-taustakartta) ---------- */
   var mapEl = document.getElementById('trail-map');
   if (mapEl && window.L && window.STORTRASK_ROUTES) {
@@ -147,23 +180,31 @@
     L.geoJSON(mainFeat, { style: { color: '#ffffff', weight: 8, opacity: 0.9 } }).addTo(trailMap);
     var mainLayer = L.geoJSON(mainFeat, { style: { color: '#8a5a2b', weight: 4.5, opacity: 1 } }).addTo(trailMap);
 
-    // Merkit: P-paikka reitin alussa, taukopaikka lammen rannassa
-    function squareIcon(bg, label) {
+    // Merkit: P-paikka, tulipaikat (pohjois- ja eteläranta) ja käymälät.
+    // Koordinaatit: Metsähallituksen palvelupistedata (luontoon.fi).
+    function squareIcon(bg, label, fontSize) {
       return L.divIcon({
         className: 'map-pin',
-        html: '<span style="background:' + bg + '">' + label + '</span>',
+        html: '<span style="background:' + bg + ';font-size:' + (fontSize || 14) + 'px">' + label + '</span>',
         iconSize: [26, 26], iconAnchor: [13, 13]
       });
     }
+    var FLAME = '<svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M12 2c1.2 3.6-2.8 5.2-2.8 8.6a2.8 2.8 0 0 0 5.6 0c0-1.5-.8-2.4-.8-2.4s3.6 1.8 3.6 5.4a5.6 5.6 0 0 1-11.2 0C6.4 8.8 10.8 6.8 12 2z"/></svg>';
     var parkingMarker = L.marker([60.280864, 25.156229], { icon: squareIcon('#1f62c8', 'P') }).addTo(trailMap);
-    var restMarker = L.marker([60.272411, 25.15926], { icon: squareIcon('#8a5a2b', '⌂') }).addTo(trailMap);
+    var fireN = L.marker([60.272326, 25.159169], { icon: squareIcon('#bf5b21', FLAME) }).addTo(trailMap);
+    var fireS = L.marker([60.270325, 25.158171], { icon: squareIcon('#bf5b21', FLAME) }).addTo(trailMap);
+    var wcMarker = L.marker([60.272513, 25.159219], { icon: squareIcon('#3d6f99', 'WC', 10) }).addTo(trailMap);
 
-    // Rajaus päreittiin pienellä marginaalilla — sama näkymä kuin luontoon.fi:ssä
-    trailMap.fitBounds(mainLayer.getBounds(), { padding: [28, 28] });
+    // Rajaus: päreitti + etelärannan tulipaikka — sama näkymä kuin luontoon.fi:ssä
+    var bounds = L.latLngBounds(mainLayer.getBounds()).extend([60.270325, 25.158171]);
+    trailMap.fitBounds(bounds, { padding: [26, 26] });
 
     window.stortraskUpdateMapLang = function (dict) {
-      parkingMarker.unbindTooltip().bindTooltip(dict.map_parking || 'Pysäköinti', { direction: 'right', offset: [14, 0] });
-      restMarker.unbindTooltip().bindTooltip(dict.map_rest || 'Taukopaikka', { direction: 'right', offset: [14, 0] });
+      var opts = { direction: 'right', offset: [14, 0] };
+      parkingMarker.unbindTooltip().bindTooltip(dict.map_parking || 'Pysäköinti', opts);
+      fireN.unbindTooltip().bindTooltip(dict.map_fire_n || 'Tulipaikka ja keittokatos', opts);
+      fireS.unbindTooltip().bindTooltip(dict.map_fire_s || 'Tulipaikka', opts);
+      wcMarker.unbindTooltip().bindTooltip(dict.map_wc || 'Käymälät', opts);
     };
   }
 

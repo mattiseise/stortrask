@@ -15,6 +15,10 @@ Monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivusto Storträskin kirjolohilammel
 - `netlify.toml` — välimuisti- ja turvaotsakkeet
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.jpg`
 
+## Mobiilinavigaatio
+
+Alle 900 px: hampurilaisvalikko avaa oikealta liukuvan valikon (drawer). Skrollatessa esiin tulee alareunaan kiinnittyvä "Osta lupa" -palkki, joka piiloutuu sivun lopussa ja valikon ollessa auki. Alle 600 px navin Osta lupa -nappi piilotetaan (palkki ja drawer kattavat sen).
+
 ## Lupaostoprosessi
 
 "Osta lupa" -napit avaavat modaalin (lupatyypin valinta + hinta), josta ohjataan Kalakortti.com-palveluun maksamaan — kieliversion mukaisella linkillä (fi/sv/en). Ilman JavaScriptiä napit vievät suoraan Kalakorttiin.
