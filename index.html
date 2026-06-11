@@ -23,283 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Karla:wght@400;500;700&family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    /* Paletti: Usva (oletus) */
-    --bg: #f2f5f7;
-    --bg-raise: #fafcfd;
-    --ink: #1c2830;
-    --ink-soft: #4d6170;
-    --forest: #1f4a66;
-    --forest-deep: #16384f;
-    --sage: #4a7fa5;
-    --accent: #d98e32;
-    --accent-ink: #fff6f1;
-    --line: #d6dde2;
-    --font-display: 'Source Serif 4', 'Noto Sans', 'Noto Sans Arabic', Georgia, serif;
-    --font-body: 'Karla', 'Noto Sans', 'Noto Sans Arabic', 'Helvetica Neue', sans-serif;
-    --font-mono: 'IBM Plex Mono', 'Noto Sans', 'Noto Sans Arabic', monospace;
-    --radius: 14px;
-  }
-  /* VÄLIAIKAINEN teemaesikatselu — kun paletti on valittu, siirrä valitut arvot
-     :root-blokkiin ja poista nämä + teemavaihdin navista + teema-skripti (ks. README) */
-  :root[data-theme="sammal"] {
-    --bg: #f4f3ee; --bg-raise: #fbfaf7; --ink: #1f2a24; --ink-soft: #51604f;
-    --forest: #2d4a3e; --forest-deep: #21382f; --sage: #7a9b76;
-    --accent: #c5552d; --line: #ddd9cc;
-  }
-  :root[data-theme="iltahamara"] {
-    --bg: #1a2420; --bg-raise: #212d28; --ink: #e8e6dc; --ink-soft: #a8b3a3;
-    --forest: #3e5c50; --forest-deep: #131b17; --sage: #8fa888;
-    --accent: #e07a3f; --line: #34423b;
-    color-scheme: dark;
-  }
-  /* tummassa teemassa --bg on tumma, joten forest-deep-pinnoilla olevat
-     var(--bg)-tekstit tarvitsevat vaalean värin */
-  [data-theme="iltahamara"] .notice-tag,
-  [data-theme="iltahamara"] .step-marker { color: var(--ink); }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; }
-  p { text-wrap: pretty; }
-  a { color: var(--forest); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-
-  /* ---------- Nav ---------- */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in oklab, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner { display: flex; align-items: center; gap: 20px; height: 64px; }
-  .wordmark {
-    font-family: var(--font-display); font-weight: 700; font-size: 22px;
-    color: var(--forest-deep); text-decoration: none; letter-spacing: 0.01em;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .wordmark .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 3px color-mix(in oklab, var(--sage) 30%, transparent); }
-  .nav-links { display: flex; gap: 22px; margin-inline-start: auto; }
-  .nav-links a { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: 15px; }
-  .nav-links a:hover { color: var(--forest-deep); }
-  .lang-menu { position: relative; }
-  .lang-btn {
-    display: flex; align-items: center; gap: 8px;
-    font-family: var(--font-body); font-size: 14px; font-weight: 500;
-    color: var(--forest-deep); background: var(--bg-raise);
-    border: 1px solid var(--line); border-radius: 999px;
-    padding: 7px 14px; cursor: pointer;
-  }
-  .lang-btn .caret { font-size: 10px; opacity: 0.6; }
-  .lang-btn img, .lang-list img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.10); }
-  .lang-list {
-    position: absolute; top: calc(100% + 8px); inset-inline-end: 0;
-    background: var(--bg-raise); border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.14); list-style: none; padding: 6px;
-    min-width: 176px; z-index: 60; display: flex; flex-direction: column; gap: 1px;
-  }
-  .lang-list[hidden] { display: none; }
-  .lang-list li {
-    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
-    border-radius: 8px; cursor: pointer; font-size: 14.5px; font-weight: 500; color: var(--ink);
-  }
-  .lang-list li:hover { background: color-mix(in oklab, var(--sage) 14%, transparent); }
-  .lang-list li[aria-selected="true"] { background: color-mix(in oklab, var(--sage) 24%, transparent); }
-  /* VÄLIAIKAINEN: teemavaihtimen värisilmukka */
-  .swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--sw, var(--sage)); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); }
-  @media (max-width: 480px) { #theme-btn-label { display: none; } }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--accent); color: var(--accent-ink);
-    font-family: var(--font-body); font-weight: 700; font-size: 15px;
-    padding: 10px 20px; border-radius: 999px; text-decoration: none;
-    border: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 35%, transparent); }
-  .btn.ghost {
-    background: transparent; color: var(--forest-deep);
-    box-shadow: inset 0 0 0 1.5px var(--forest);
-  }
-  .btn.ghost:hover { background: color-mix(in oklab, var(--forest) 8%, transparent); box-shadow: inset 0 0 0 1.5px var(--forest); }
-  .btn.light { background: var(--bg-raise); color: var(--forest-deep); }
-
-  /* ---------- Hero ---------- */
-  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
-  .hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
-  .hero-shade {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, color-mix(in oklab, var(--forest-deep) 30%, transparent) 0%, transparent 35%, color-mix(in oklab, var(--forest-deep) 78%, transparent) 100%);
-  }
-  .hero-content { position: relative; z-index: 2; width: 100%; padding: 64px 0 56px; pointer-events: none; }
-  .hero-content a, .hero-content .chip { pointer-events: auto; }
-  .hero-kicker {
-    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #e9ede5; margin-bottom: 14px;
-  }
-  [dir="rtl"] .hero-kicker, [dir="rtl"] .kicker { letter-spacing: 0; }
-  .hero h1 { font-size: clamp(56px, 9vw, 104px); color: #fdfcf8; font-weight: 700; letter-spacing: -0.015em; }
-  .hero-sub { font-size: clamp(18px, 2.2vw, 24px); color: #e4e8df; max-width: 560px; margin-top: 12px; }
-  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .chip {
-    background: color-mix(in oklab, var(--forest-deep) 55%, transparent);
-    border: 1px solid color-mix(in oklab, #ffffff 28%, transparent);
-    color: #f0f2ec; font-size: 14px; font-weight: 500;
-    padding: 7px 15px; border-radius: 999px; backdrop-filter: blur(4px); white-space: nowrap;
-  }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-
-  /* ---------- Notice ---------- */
-  .notice { background: var(--forest-deep); color: #edf0e9; }
-  .notice-inner { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; flex-wrap: wrap; }
-  .notice-tag {
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--bg); background: color-mix(in oklab, #ffffff 14%, transparent);
-    padding: 3px 10px; border-radius: 6px; white-space: nowrap;
-  }
-  [dir="rtl"] .notice-tag { letter-spacing: 0; }
-  .notice p { font-size: 15.5px; }
-  .notice a { color: #f3c9ae; font-weight: 700; }
-
-  /* ---------- Sections ---------- */
-  section { padding: 88px 0; }
-  .kicker {
-    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--sage); margin-bottom: 12px;
-  }
-  .section-title { font-size: clamp(32px, 4.4vw, 46px); color: var(--forest-deep); margin-bottom: 18px; }
-  .lede { font-size: 19px; color: var(--ink-soft); max-width: 640px; }
-
-  /* Lampi */
-  .lampi-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
-  .species { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
-  .specie {
-    background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 18px 20px; display: flex; flex-direction: column; gap: 2px;
-  }
-  .specie b { font-family: var(--font-display); font-size: 19px; color: var(--forest-deep); }
-  .specie span { font-size: 14.5px; color: var(--ink-soft); }
-  .specie.primary { background: var(--forest); border-color: var(--forest); grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .specie.primary b { color: #fdfcf8; font-size: 22px; }
-  .specie.primary span { color: #cfd9cc; }
-  .lampi-photo { display: flex; flex-direction: column; gap: 14px; }
-  .lampi-photo img { width: 100%; height: 460px; object-fit: cover; border-radius: var(--radius); display: block; }
-  .caption { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-soft); }
-  .talkoo-note {
-    margin-top: 28px; padding: 20px 24px; border-radius: var(--radius);
-    background: color-mix(in oklab, var(--sage) 14%, var(--bg)); border: 1px solid color-mix(in oklab, var(--sage) 35%, var(--bg));
-    font-size: 15.5px; color: var(--ink);
-  }
-
-  /* Luvat */
-  .luvat { background: var(--bg-raise); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 10px; }
-  .price-card {
-    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 4px;
-  }
-  .price-card.featured { background: var(--forest-deep); border-color: var(--forest-deep); }
-  .price-card h3 { font-size: 19px; color: var(--forest-deep); }
-  .price-card.featured h3 { color: #fdfcf8; }
-  .price { font-family: var(--font-display); font-size: 46px; font-weight: 700; color: var(--ink); line-height: 1; margin: 10px 0 4px; }
-  .price small { font-size: 16px; font-weight: 400; color: var(--ink-soft); }
-  .price-card.featured .price { color: #fdfcf8; }
-  .price-card.featured .price small, .price-card.featured .price-desc { color: #cfd9cc; }
-  .price-desc { font-size: 14.5px; color: var(--ink-soft); }
-  .quota-bar {
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    font-size: 15px; color: var(--ink-soft); margin-bottom: 36px;
-  }
-  .quota-bar b { color: var(--ink); }
-  .buy-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .buy-note { font-size: 14px; color: var(--ink-soft); }
-  .luvat-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
-  .info-card {
-    border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; background: var(--bg);
-  }
-  .info-card h3 { font-size: 19px; color: var(--forest-deep); margin-bottom: 8px; }
-  .info-card p { font-size: 15.5px; color: var(--ink-soft); }
-  .info-card .addr { font-family: var(--font-mono); font-size: 14px; color: var(--ink); margin-top: 10px; line-height: 1.7; }
-  .warn {
-    background: color-mix(in oklab, var(--accent) 9%, var(--bg));
-    border-color: color-mix(in oklab, var(--accent) 35%, var(--bg));
-  }
-  .warn h3 { color: var(--accent); }
-
-  /* Säännöt */
-  .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
-  .rule { display: flex; gap: 16px; padding: 22px 24px; background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); }
-  .rule-num { font-family: var(--font-mono); font-size: 13px; color: var(--sage); padding-top: 3px; }
-  .rule b { display: block; font-family: var(--font-display); font-size: 18px; color: var(--forest-deep); margin-bottom: 4px; }
-  .rule p { font-size: 15px; color: var(--ink-soft); }
-  .rules-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-
-  /* Saapuminen */
-  .saapuminen { background: var(--forest-deep); color: #e9ede5; }
-  .saapuminen .kicker { color: var(--sage); }
-  .saapuminen .section-title { color: #fdfcf8; }
-  .saapuminen .lede { color: #c4cec0; }
-  .map-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; margin-top: 16px; }
-  .map-steps { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 28px; }
-  .map-steps li { display: flex; gap: 18px; padding: 14px 0; border-bottom: 1px solid color-mix(in oklab, #ffffff 12%, transparent); }
-  .map-steps li:last-child { border-bottom: none; }
-  .step-marker {
-    flex: none; width: 30px; height: 30px; border-radius: 50%;
-    background: color-mix(in oklab, #ffffff 10%, transparent); border: 1px solid color-mix(in oklab, #ffffff 25%, transparent);
-    display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--bg);
-  }
-  .map-steps b { color: #fdfcf8; }
-  .map-steps p { font-size: 15px; color: #b8c3b4; }
-  .map-figure {
-    background: color-mix(in oklab, #ffffff 5%, transparent);
-    border: 1px solid color-mix(in oklab, #ffffff 14%, transparent);
-    border-radius: var(--radius); padding: 28px;
-  }
-  .map-figure iframe { width: 100%; height: 480px; border: 0; display: block; border-radius: calc(var(--radius) - 4px); background: #dfe7da; }
-  .map-figure .caption { color: #9fab9b; margin-top: 14px; }
-
-  /* Galleria */
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-  .gallery-grid figure { display: flex; flex-direction: column; gap: 10px; }
-  .gallery-grid img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius); display: block; }
-
-  /* Valvojat CTA */
-  .valvojat { background: var(--bg-raise); border-top: 1px solid var(--line); }
-  .valvojat-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
-  .valvojat h2 { font-size: clamp(28px, 3.6vw, 38px); color: var(--forest-deep); margin-bottom: 10px; }
-  .valvojat p { color: var(--ink-soft); max-width: 520px; }
-  .valvojat-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  /* Footer */
-  footer { background: var(--forest-deep); color: #b8c3b4; padding: 56px 0 40px; }
-  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
-  footer .wordmark { color: #fdfcf8; margin-bottom: 12px; }
-  footer p, footer a { font-size: 15px; color: #b8c3b4; }
-  footer a { display: block; text-decoration: none; padding: 3px 0; }
-  footer a:hover { color: #fdfcf8; }
-  footer h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; font-weight: 500; }
-  [dir="rtl"] footer h4 { letter-spacing: 0; }
-  .footer-bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid color-mix(in oklab, #ffffff 12%, transparent); font-size: 13.5px; color: #8e9b8a; }
-  .footer-copy { margin-top: 10px; font-size: 13.5px; color: #8e9b8a; }
-  .footer-copy a { display: inline; padding: 0; color: #b8c3b4; text-decoration: underline; }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .nav-links { display: none; }
-    .lang-menu { margin-inline-start: auto; }
-    .lampi-grid, .map-grid, .luvat-cols { grid-template-columns: 1fr; gap: 36px; }
-    .price-grid, .rules-grid, .gallery-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-    section { padding: 64px 0; }
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -349,7 +73,7 @@
     <div class="wrap">
       <p class="hero-kicker" data-i18n="hero_kicker">Sipoonkorven kansallispuisto · Vantaa</p>
       <h1>Storträsk</h1>
-      <p class="hero-sub" data-i18n="hero_sub">Istutettu kirjolohilampi Sipoonkorven sydämessä – erämainen kalavesi aivan pääkaupungin kupeessa. Talkoovoimin hoidettu ja avoin kaikille.</p>
+      <p class="hero-sub" data-i18n="hero_sub">Kirjolohilampi Sipoonkorven sydämessä – erämainen kalavesi vain hetken päässä pääkaupunkiseudulta.</p>
       <div class="hero-chips">
         <span class="chip" data-i18n="chip1">Kirjolohta istutetaan tuhansia kiloja vuodessa</span>
         <span class="chip" data-i18n="chip2">Lupa 16 € / 2 kalaa</span>
@@ -361,6 +85,7 @@
       </div>
     </div>
   </div>
+  <p class="hero-credit" data-i18n="hero_credit">Kuva: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
 </header>
 
 <div class="notice">
@@ -375,7 +100,7 @@
     <div>
       <p class="kicker" data-i18n="lampi_kicker">Lampi ja kalasto</p>
       <h2 class="section-title" data-i18n="lampi_title">Talkoovoimin hoidettu kalavesi</h2>
-      <p class="lede" data-i18n="lampi_lede">Erämaisen rauhallisen lammen kalasto koostuu etupäässä istutetusta kirjolohesta sekä luontaisista ahven- ja haukikannoista – joukossa myös taimenta, nieriää ja siikaa. Kirjolohta istutetaan tuhansia kiloja vuodessa, joten kala on harvoin kaukana. Lupatulot käytetään kokonaisuudessaan istutuksiin ja paikan ylläpitoon.</p>
+      <p class="lede" data-i18n="lampi_lede">Erämaisen rauhallisen lammen kalasto koostuu pääasiassa kirjolohesta sekä luontaisista ahven- ja haukikannoista. Istutusten mukana lampeen päätyy myös taimenta, nieriää ja siikaa. Kirjolohta istutetaan tuhansia kiloja vuodessa, mikä takaa erinomaiset saalismahdollisuudet koko avovesikauden ajan. Lupatulot käytetään kokonaisuudessaan istutuksiin ja alueen ylläpitoon.</p>
       <div class="species">
         <div class="specie primary"><b data-i18n="sp1">Kirjolohi</b><span data-i18n="sp1d">istutetaan tuhansia kiloja vuosittain</span></div>
         <div class="specie"><b data-i18n="sp2">Taimen</b><span data-i18n="spd">istutettuna joukossa</span></div>
@@ -383,7 +108,7 @@
         <div class="specie"><b data-i18n="sp4">Siika</b><span data-i18n="spd">istutettuna joukossa</span></div>
         <div class="specie"><b data-i18n="sp5">Ahven ja hauki</b><span data-i18n="sp5d">luontainen kanta</span></div>
       </div>
-      <p class="talkoo-note" data-i18n="fire_note">Tulipaikat sijaitsevat lammen etelä- ja pohjoisrannalla. Tulenteko muualla on ehdottomasti kielletty – kielto koskee myös kertakäyttögrillejä.</p>
+      <p class="talkoo-note" data-i18n="fire_note">Tulipaikat sijaitsevat lammen etelä- ja pohjoisrannalla. Tulenteko on sallittu ainoastaan näillä paikoilla. Kielto koskee myös kertakäyttögrillejä.</p>
     </div>
     <figure class="lampi-photo">
       <img src="photos/IMG_0362.jpg" alt="Storträskin tyyni ranta kesäiltana" width="1600" height="1200" loading="lazy" decoding="async">
@@ -426,7 +151,7 @@
     <div class="luvat-cols">
       <div class="info-card warn">
         <h3 data-i18n="warn_t">Muista kalastonhoitomaksu</h3>
-        <p data-i18n="warn_p">Valtion kalastonhoitomaksun on oltava maksettuna ennen lammen kalastusluvan lunastamista. Luvanmyyjät edellyttävät tositteen esittämistä, ja henkilöllisyys on pyydettäessä todistettava.</p>
+        <p data-i18n="warn_p">18–69-vuotiaiden kalastajien on suoritettava valtion kalastonhoitomaksu ennen Storträskin kalastusluvan ostamista. Luvanmyyjät edellyttävät tositteen esittämistä, ja henkilöllisyys on pyydettäessä todistettava.</p>
       </div>
       <div class="info-card">
         <h3 data-i18n="paper_t">Paperilupien myyntipaikka</h3>
@@ -451,9 +176,8 @@
     </div>
 
     <div class="rules-links">
-      <a class="btn ghost" href="https://stortrask.com/kalastusmaaraykset_2025.pdf" target="_blank" rel="noopener" data-i18n="pdf_btn">Kalastusmääräykset 2025 (PDF)</a>
-      <a class="btn ghost" href="https://stortrask.com/saannoteng.html" target="_blank" rel="noopener" data-i18n="rules_en_btn">Säännöt englanniksi</a>
-      <a class="btn ghost" href="https://stortrask.com/saannotvenajaksi.html" target="_blank" rel="noopener" data-i18n="rules_ru_btn">Säännöt venäjäksi</a>
+      <a class="btn ghost" href="saannot.html" data-i18n="all_rules_btn">Täydelliset säännöt – kaikki kielet</a>
+      <a class="btn ghost" href="https://stortrask.com/kalastusmaaraykset_2025.pdf" target="_blank" rel="noopener" data-i18n="pdf_btn">Kalastusmääräykset (PDF)</a>
     </div>
   </div>
 </section>
@@ -469,7 +193,7 @@
           <li><span class="step-marker">P</span><div><b data-i18n="s1t">Pysäköi Tasakalliontien alkuun</b><p data-i18n="s1p">Parkkipaikka sijaitsee Tasakalliontien alussa Vantaalla.</p></div></li>
           <li><span class="step-marker">1</span><div><b data-i18n="s2t">Etsi ilmoitustaulu</b><p data-i18n="s2p">Reitti lammelle alkaa ilmoitustaulun luota.</p></div></li>
           <li><span class="step-marker">2</span><div><b data-i18n="s3t">Kävele sorareittiä lammelle</b><p data-i18n="s3p">Rannan taukopaikalla voi syödä eväitä ja ihailla erämaisia näkymiä.</p></div></li>
-          <li><span class="step-marker">3</span><div><b data-i18n="s4t">Kierrä lampi ja etsi oma apajasi</b><p data-i18n="s4p">Jokainen kohta rannalla on potentiaalinen kalapaikka. Kalat liikkuvat aktiivisesti, joten hyödynnä upeat pitkospuut lammen kiertämiseen ja uusien paikkojen etsimiseen.</p></div></li>
+          <li><span class="step-marker">3</span><div><b data-i18n="s4t">Kierrä lampi ja etsi oma apajasi</b><p data-i18n="s4p">Koko lammen rantaviiva on kalastettavissa. Kalat liikkuvat aktiivisesti, joten paikan vaihtaminen kannattaa usein. Pitkospuut helpottavat lammen kiertämistä ja uusien ottipaikkojen löytämistä.</p></div></li>
         </ol>
         <div class="hero-ctas" style="margin-top: 26px;">
           <a class="btn" href="http://maps.google.fi/maps?q=Tasakalliontie+,+Vantaa&amp;hl=fi&amp;ll=60.280153,25.158477&amp;z=16" target="_blank" rel="noopener" data-i18n="maps_btn">Avaa Google Maps</a>
@@ -477,7 +201,7 @@
         </div>
       </div>
       <figure class="map-figure">
-        <iframe id="retkikartta" src="https://www.retkikartta.fi/?id=191974&amp;lang=fi" title="Retkikartta: Storträsk" loading="lazy" allowfullscreen="true"></iframe>
+        <iframe id="retkikartta" src="https://www.retkikartta.fi/?id=191974&amp;zoomLevel=8&amp;coord=398081_6683644&amp;lang=fi" title="Retkikartta: Storträsk" loading="lazy" allowfullscreen="true"></iframe>
         <figcaption class="caption" data-i18n="map_caption">Metsähallituksen Retkikartta · esteetön reitti parkkipaikalta lammelle</figcaption>
       </figure>
     </div>
@@ -487,7 +211,7 @@
 <section id="galleria">
   <div class="wrap">
     <p class="kicker" data-i18n="gal_kicker">Galleria</p>
-    <h2 class="section-title" data-i18n="gal_title">Kalastajia ja saaliita</h2>
+    <h2 class="section-title" data-i18n="gal_title">Tunnelmia Storträskiltä</h2>
     <div class="gallery-grid">
       <figure><img src="photos/IMG_0369.jpg" alt="Kalastaja heittämässä lammen rannalla" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="caption" data-i18n="gal_c1">Iltaheitto lammen rannalla</figcaption></figure>
       <figure><img src="photos/IMG_0364.jpg" alt="Pitkospuut lammen rantaa pitkin iltavalossa" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="caption" data-i18n="gal_c2">Pitkospuut kiertävät lammen</figcaption></figure>
@@ -501,7 +225,7 @@
     <div>
       <p class="kicker" data-i18n="val_kicker">Tule mukaan</p>
       <h2 data-i18n="val_title">Etsimme kalastuksenvalvojia</h2>
-      <p data-i18n="val_p">Olisitko sinä kiinnostunut? Lampi toimii talkoovoimin. Ota yhteyttä puhelimitse tai sähköpostilla, niin kerromme lisää.</p>
+      <p data-i18n="val_p">Olisitko kiinnostunut toimimaan kalastuksenvalvojana? Storträskin toimintaa ylläpidetään talkoovoimin, ja uusia aktiivisia toimijoita tarvitaan jatkuvasti mukaan. Ota yhteyttä puhelimitse tai sähköpostilla, niin kerromme lisää.</p>
     </div>
     <div class="valvojat-ctas">
       <a class="btn" href="tel:+358451020720" data-i18n="call_btn">Soita 045 1020 720</a>
@@ -515,7 +239,7 @@
     <div class="footer-grid">
       <div>
         <a class="wordmark" href="#"><span class="dot"></span>Storträsk</a>
-        <p data-i18n="f_about">Istutettu kirjolohilampi Sipoonkorven kansallispuistossa. Lupatulot käytetään istutuksiin ja paikan ylläpitoon.</p>
+        <p data-i18n="f_about">Kirjolohilampi Sipoonkorven kansallispuiston kupeessa. Lupatulot käytetään kokonaisuudessaan kalojen istutuksiin ja alueen ylläpitoon.</p>
       </div>
       <div>
         <h4 data-i18n="f_contact">Yhteystiedot</h4>
@@ -526,121 +250,46 @@
       <div>
         <h4 data-i18n="f_links">Linkit</h4>
         <a href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="f_l1">Osta lupa – Kalakortti.com</a>
-        <a href="https://stortrask.com/kalastusmaaraykset_2025.pdf" target="_blank" rel="noopener" data-i18n="f_l2">Kalastusmääräykset 2025 (PDF)</a>
+        <a href="saannot.html" data-i18n="f_l_rules">Kalastussäännöt</a>
+        <a href="https://stortrask.com/kalastusmaaraykset_2025.pdf" target="_blank" rel="noopener" data-i18n="f_l2">Kalastusmääräykset (PDF)</a>
         <a href="https://stortrask.com/ilmoitustaulu.html" target="_blank" rel="noopener" data-i18n="f_l3">Ilmoitustaulu</a>
         <a href="https://stortrask.com/toimintaammetukeneet.html" target="_blank" rel="noopener" data-i18n="f_l4">Toimintaamme tukeneet</a>
       </div>
     </div>
     <p class="footer-bottom" data-i18n="f_bottom">Häiriötilanteissa ja virhemaksuihin liittyvissä asioissa ota yhteyttä numeroon 045 1020 720 viimeistään ennen luvan alkamisajankohtaa.</p>
-    <p class="footer-copy">© 2026 Storträsk · Matti Seise · <a href="mailto:seise@seise.org">seise@seise.org</a> · <a href="https://www.seise.org" target="_blank" rel="noopener">www.seise.org</a></p>
+    <p class="footer-copy">© 2026 Storträsk · <a href="mailto:seise@seise.org">Matti Seise</a> · <a href="https://www.seise.org" target="_blank" rel="noopener">www.seise.org</a></p>
   </div>
 </footer>
 
+<!-- Lupamodaali: avautuu Osta lupa -napeista, maksu Kalakortti.comissa -->
+<div class="modal-root" id="permit-modal" aria-hidden="true">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="m-close" type="button" data-close data-i18n-aria="m_close" aria-label="Sulje">×</button>
+    <h3 id="m-title" data-i18n="m_title">Osta kalastuslupa</h3>
+    <p class="m-sub" data-i18n="m_sub">Storträsk · Sipoonkorven kansallispuisto</p>
+    <span class="m-label" data-i18n="m_choose">Valitse lupa</span>
+    <div class="m-opts">
+      <label class="m-opt"><input type="radio" name="permit" value="adult" checked>
+        <span><span class="m-opt-name" data-i18n="adult">Aikuinen</span><br><span class="m-opt-desc" data-i18n="m_12h">12 tunnin lupa · 2 kalaa</span></span>
+        <span class="m-opt-price">16 €</span></label>
+      <label class="m-opt"><input type="radio" name="permit" value="youth">
+        <span><span class="m-opt-name" data-i18n="youth">Nuori, alle 18 v</span><br><span class="m-opt-desc" data-i18n="m_12h">12 tunnin lupa · 2 kalaa</span></span>
+        <span class="m-opt-price">10 €</span></label>
+      <label class="m-opt"><input type="radio" name="permit" value="rod">
+        <span><span class="m-opt-name" data-i18n="rod">Lisävapa</span><br><span class="m-opt-desc" data-i18n="ice_only">Sallittu vain jäältä kalastettaessa</span></span>
+        <span class="m-opt-price">5 €</span></label>
+    </div>
+    <div class="m-summary"><span data-i18n="m_total">Yhteensä</span><b id="m-total">16 €</b></div>
+    <a class="btn" id="m-continue" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="m_continue">Siirry maksamaan – Kalakortti.com</a>
+    <p class="m-fine" data-i18n="m_note">Maksu tapahtuu Kalakortti.com-verkkopalvelussa. Lupa on henkilökohtainen.</p>
+    <p class="m-fine" data-i18n="m_fee">Muista myös valtion <a href="https://www.eraluvat.fi/kalastus/kalastonhoitomaksu.html" target="_blank" rel="noopener">kalastonhoitomaksu</a> (18–69-vuotiaat).</p>
+    <p class="m-fine" data-i18n="m_paper">Paperiluvan voi ostaa Cafe Kuusijärvestä, Kuusijärventie 3, Vantaa.</p>
+  </div>
+</div>
+
 <script src="i18n.js"></script>
-<script>
-  (function () {
-    var LANG_META = {
-      fi: ['fi', 'Suomi'], en: ['gb', 'English'], sv: ['se', 'Svenska'], et: ['ee', 'Eesti'],
-      ru: ['ru', 'Русский'], uk: ['ua', 'Українська'], ar: ['sa', 'العربية']
-    };
-    var btn = document.getElementById('lang-btn');
-    var list = document.getElementById('lang-list');
-    var btnFlag = document.getElementById('lang-btn-flag');
-    var btnLabel = document.getElementById('lang-btn-label');
-
-    function setLang(lang) {
-      if (!window.STORTRASK_I18N[lang]) lang = 'fi';
-      window.stortraskApplyLang(lang);
-      var meta = LANG_META[lang];
-      btnFlag.src = 'flags/' + meta[0] + '.svg';
-      btnLabel.textContent = meta[1];
-      list.querySelectorAll('li').forEach(function (li) {
-        li.setAttribute('aria-selected', li.getAttribute('data-lang') === lang ? 'true' : 'false');
-      });
-      var map = document.getElementById('retkikartta');
-      if (map) {
-        var mapLang = (lang === 'fi' || lang === 'sv') ? lang : 'en';
-        var src = 'https://www.retkikartta.fi/?id=191974&lang=' + mapLang;
-        if (map.getAttribute('src') !== src) map.setAttribute('src', src);
-      }
-    }
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = list.hasAttribute('hidden');
-      if (open) { list.removeAttribute('hidden'); } else { list.setAttribute('hidden', ''); }
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    list.querySelectorAll('li').forEach(function (li) {
-      li.addEventListener('click', function () {
-        setLang(li.getAttribute('data-lang'));
-        list.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('click', function () {
-      list.setAttribute('hidden', '');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-
-    var lang = 'fi';
-    try { lang = localStorage.getItem('stortrask-lang') || 'fi'; } catch (e) {}
-    setLang(lang);
-  })();
-</script>
-<!-- VÄLIAIKAINEN teemavaihdin — poista tämä script-lohko tuotannosta (ks. README) -->
-<script>
-  (function () {
-    var THEMES = {
-      usva:       { label: 'Usva',       swatch: '#4a7fa5', themeColor: '#16384f' },
-      sammal:     { label: 'Sammal',     swatch: '#7a9b76', themeColor: '#21382f' },
-      iltahamara: { label: 'Iltahämärä', swatch: '#1a2420', themeColor: '#131b17' }
-    };
-    var btn = document.getElementById('theme-btn');
-    var list = document.getElementById('theme-list');
-    var btnSwatch = document.getElementById('theme-btn-swatch');
-    var btnLabel = document.getElementById('theme-btn-label');
-    var metaColor = document.getElementById('meta-theme-color');
-
-    function setTheme(name) {
-      if (!THEMES[name]) name = 'usva';
-      if (name === 'usva') {
-        document.documentElement.removeAttribute('data-theme');
-      } else {
-        document.documentElement.setAttribute('data-theme', name);
-      }
-      btnSwatch.style.setProperty('--sw', THEMES[name].swatch);
-      btnLabel.textContent = THEMES[name].label;
-      if (metaColor) metaColor.setAttribute('content', THEMES[name].themeColor);
-      list.querySelectorAll('li').forEach(function (li) {
-        li.setAttribute('aria-selected', li.getAttribute('data-theme-name') === name ? 'true' : 'false');
-      });
-      try { localStorage.setItem('stortrask-theme', name); } catch (e) {}
-    }
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = list.hasAttribute('hidden');
-      if (open) { list.removeAttribute('hidden'); } else { list.setAttribute('hidden', ''); }
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    list.querySelectorAll('li').forEach(function (li) {
-      li.addEventListener('click', function () {
-        setTheme(li.getAttribute('data-theme-name'));
-        list.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('click', function () {
-      list.setAttribute('hidden', '');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-
-    var theme = 'usva';
-    try { theme = localStorage.getItem('stortrask-theme') || 'usva'; } catch (e) {}
-    setTheme(theme);
-  })();
-</script>
+<script src="site.js"></script>
 
 </body>
 </html>

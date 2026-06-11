@@ -1,15 +1,31 @@
 # Storträsk — stortrask.com
 
-Yksisivuinen, monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivu Storträskin kirjolohilammelle Sipoonkorven kansallispuistossa. Staattinen sivu ilman build-steppiä.
+Monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivusto Storträskin kirjolohilammelle Sipoonkorven kansallispuistossa. Staattinen sivusto ilman build-steppiä.
 
 ## Rakenne
 
-- `index.html` — koko sivu: markup, tyylit ja kieli-/teemavaihtimen skriptit
-- `i18n.js` — kaikkien 7 kielen tekstit (`data-i18n`-avaimet)
+- `index.html` — etusivu
+- `saannot.html` — täydet kalastusmääräykset (10 §) kaikilla kielillä
+- `styles.css` — kaikki tyylit (jaettu molemmille sivuille)
+- `site.js` — kielivalikko, lupamodaali ja (väliaikainen) teemavaihdin
+- `i18n.js` — etusivun tekstit 7 kielellä (`data-i18n`-avaimet)
+- `rules-i18n.js` — sääntösivun tekstit 7 kielellä
 - `photos/` — optimoidut valokuvat (EXIF/GPS poistettu)
 - `flags/` — kielivalikon liput (self-hostatut SVG:t, lähde: flag-icons)
 - `netlify.toml` — välimuisti- ja turvaotsakkeet
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.jpg`
+
+## Lupaostoprosessi
+
+"Osta lupa" -napit avaavat modaalin (lupatyypin valinta + hinta), josta ohjataan Kalakortti.com-palveluun maksamaan — kieliversion mukaisella linkillä (fi/sv/en). Ilman JavaScriptiä napit vievät suoraan Kalakorttiin.
+
+## Hero-kuvan lisenssi
+
+Ilmakuva: Simo Räsänen (Ximonic), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg), CC BY-SA 4.0. Kuvaajamerkintä näkyy hero-kuvan kulmassa kaikilla kielillä — älä poista sitä. Muut valokuvat: Matti Seise.
+
+## Kartta
+
+Saapuminen-osion Retkikartta-iframe on kohdistettu reitille parametreilla `zoomLevel=8&coord=398081_6683644` (sama näkymä kuin luontoon.fi-reittisivulla). Kartan kieli seuraa sivun kieltä (fi/sv → sellaisenaan, muut → en).
 
 ## Julkaisu Netlifyyn
 
@@ -21,13 +37,15 @@ Yksisivuinen, monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivu Storträskin kirj
 ## TODO ennen lopullista julkaisua
 
 - [ ] **Valitse väriteema.** Sivulla on väliaikainen teemavaihdin (Usva/Sammal/Iltahämärä) asiakkaan esikatseluun. Kun valinta on tehty:
-  1. Jos valinta ≠ Usva: kopioi valitun teeman muuttujat `index.html`:n `:root`-blokkiin
-  2. Poista `index.html`:stä kaikki `VÄLIAIKAINEN`-kommenteilla merkityt kohdat (CSS-teemablokit, teemavaihdin navista, teema-skripti lopusta)
+  1. Jos valinta ≠ Usva: kopioi valitun teeman muuttujat `styles.css`:n `:root`-blokkiin
+  2. Poista `VÄLIAIKAINEN`-kommenteilla merkityt kohdat: teemablokit styles.css:stä, teemavaihdin molempien sivujen navista ja teemalohko site.js:n lopusta
+  3. Iltahämärä-teeman tummat kontrastikorjaukset (`[data-theme="iltahamara"]` -säännöt) voi poistaa, jos teemaksi ei tule Iltahämärä
 - [ ] **Päivitä `og:url` ja `og:image`** index.html:n headissa lopulliseen domainiin (nyt placeholder `stortrask.netlify.app`)
-- [ ] Jos otat oman domainin (esim. stortrask.com): Netlify → Domain settings, ja varmista että vanhan sivun PDF-linkit (`kalastusmaaraykset_2025.pdf`, `saannoteng.html`, `saannotvenajaksi.html`, `ilmoitustaulu.html`, `toimintaammetukeneet.html`) joko siirretään tähän repoon tai pidetään toimivina — index.html linkittää niihin absoluuttisesti stortrask.comiin
+- [ ] Jos otat oman domainin (esim. stortrask.com): Netlify → Domain settings, ja varmista että vanhan sivun PDF (`kalastusmaaraykset_2025.pdf`) sekä `ilmoitustaulu.html` ja `toimintaammetukeneet.html` joko siirretään tähän repoon tai pidetään toimivina — sivut linkittävät niihin absoluuttisesti stortrask.comiin
+- [ ] Sääntösivun PDF-nappi osoittaa vanhaan `kalastusmaaraykset_2025.pdf`-tiedostoon; päivitä kun 2026-PDF on saatavilla
 
 ## Huomioita
 
+- Säännöt (saannot.html) perustuvat viralliseen PDF:ään (voimassa 1.1.2026–31.12.2026). Käännökset en/sv/et/ru/uk/ar on lokalisoitu tästä tekstistä — tarkistuta tarvittaessa.
 - Fontit ladataan Google Fontsista (handoff-spesifikaation mukaisesti). Jos GDPR-tulkinta huolettaa, fontit voi self-hostata esim. fontsource-paketeista.
-- Kartta on Metsähallituksen Retkikartta-iframe; kielivalinta vaihtaa kartan kielen (fi/sv → sellaisenaan, muut → en).
 - Kieli- ja teemavalinta tallentuvat `localStorage`en (`stortrask-lang`, `stortrask-theme`).

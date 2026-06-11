@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storträsk — kalastussäännöt</title>
+<meta name="description" content="Storträskin virkistysalueen viralliset kalastusmääräykset kaikilla kielillä.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" id="meta-theme-color" content="#16384f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Storträsk">
+<meta property="og:title" content="Storträsk — kalastussäännöt">
+<meta property="og:description" content="Storträskin virkistysalueen viralliset kalastusmääräykset kaikilla kielillä.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Karla:wght@400;500;700&family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="saannot">
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="index.html"><span class="dot"></span>Storträsk</a>
+    <div class="nav-links">
+      <a href="index.html#lampi" data-i18n="nav_lampi">Lampi</a>
+      <a href="index.html#luvat" data-i18n="nav_luvat">Luvat ja hinnat</a>
+      <a href="saannot.html" data-i18n="nav_saannot">Säännöt</a>
+      <a href="index.html#saapuminen" data-i18n="nav_saapuminen">Saapuminen</a>
+      <a href="index.html#yhteys" data-i18n="nav_yhteys">Yhteystiedot</a>
+    </div>
+    <div class="lang-menu" id="lang-menu">
+      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <img id="lang-btn-flag" src="flags/fi.svg" alt=""><span id="lang-btn-label">Suomi</span><span class="caret">▾</span>
+      </button>
+      <ul class="lang-list" id="lang-list" role="listbox" hidden>
+        <li role="option" data-lang="fi" aria-selected="true"><img src="flags/fi.svg" alt="">Suomi</li>
+        <li role="option" data-lang="en"><img src="flags/gb.svg" alt="">English</li>
+        <li role="option" data-lang="sv"><img src="flags/se.svg" alt="">Svenska</li>
+        <li role="option" data-lang="et"><img src="flags/ee.svg" alt="">Eesti</li>
+        <li role="option" data-lang="ru"><img src="flags/ru.svg" alt="">Русский</li>
+        <li role="option" data-lang="uk"><img src="flags/ua.svg" alt="">Українська</li>
+        <li role="option" data-lang="ar"><img src="flags/sa.svg" alt="">العربية</li>
+      </ul>
+    </div>
+    <!-- VÄLIAIKAINEN teemavaihdin asiakkaan esikatseluun — poista tuotannosta (ks. README) -->
+    <div class="lang-menu" id="theme-menu">
+      <button class="lang-btn" id="theme-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Vaihda väriteemaa">
+        <span class="swatch" id="theme-btn-swatch" style="--sw:#4a7fa5"></span><span id="theme-btn-label">Usva</span><span class="caret">▾</span>
+      </button>
+      <ul class="lang-list" id="theme-list" role="listbox" hidden>
+        <li role="option" data-theme-name="usva" aria-selected="true"><span class="swatch" style="--sw:#4a7fa5"></span>Usva</li>
+        <li role="option" data-theme-name="sammal"><span class="swatch" style="--sw:#7a9b76"></span>Sammal</li>
+        <li role="option" data-theme-name="iltahamara"><span class="swatch" style="--sw:#1a2420"></span>Iltahämärä</li>
+      </ul>
+    </div>
+    <a class="btn" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="buy_short">Osta lupa</a>
+  </div>
+</nav>
+
+<header class="rules-head">
+  <div class="wrap">
+    <p class="kicker" data-i18n="saannot_kicker">Säännöt</p>
+    <h1 class="section-title" data-i18n="rules_title">Storträskin virkistysalueen kalastusmääräykset</h1>
+    <p class="lede" data-i18n="rules_lede">Viralliset kalastusmääräykset. Voimassa 1.1.2026–31.12.2026.</p>
+    <p class="rules-contact"><span data-i18n="rules_assoc">Storträskin kalastuksenhoitoyhdistys</span> · <a href="mailto:stortrasks@gmail.com">stortrasks@gmail.com</a> · <a href="tel:+358451020720">045 1020 720</a></p>
+  </div>
+</header>
+
+<section class="rules-full">
+  <div class="wrap">
+    <ol class="rules-list">
+      <li><span class="rule-num">1 §</span><p data-i18n="rp1">Alueella on kalastus sallittua vain vapavälineillä (uistin, perho, onki ja pilkki). Kalojen mäskääminen eli houkuttelu erilaisilla houkutinaineilla on kielletty. Vapa tai vavat on pidettävä kalastajan välittömässä läheisyydessä, enintään 10 metrin päässä, eikä vapoja saa jättää yksin pyyntiin. 10 metrin sääntö koskee kalastusta avovesikaudella. Jäältä kalastettaessa vapojen on oltava kalastajan valvonnassa.</p></li>
+      <li><span class="rule-num">2 §</span><p data-i18n="rp2">Saaliin määräksi on rajattu 2 lohensukuista kalaa luvalla. Kalastajaa kohden enintään 4 lohensukuista kalaa kalenterivuorokauden aikana. Luvat tulee ostaa etukäteen, sillä alueella ei ole luvanmyyntiä. Lupa on henkilökohtainen. Lupien hinnat: aikuiset 16 euroa (12 tunnin lupa). Alle 18-vuotiaat saavat ikänsä todistamalla 12 tunnin luvan 10 eurolla. Jääaikana lisävavalle voi lunastaa luvan 5 eurolla, muutoin sallittu on yksi vapa luvalla. Lisävapalupa ei nosta saaliskiintiötä, ja sallittu on vain yksi lisävapalupa kalastajaa kohden.</p></li>
+      <li><span class="rule-num">3 §</span><p data-i18n="rp3">Alueella on veneen, kelluntarenkaan tai muun kelluntavälineen käyttö kielletty. Myös pyydystä ja päästä -kalastus on kielletty.</p></li>
+      <li><span class="rule-num">4 §</span><p data-i18n="rp4">Maastoliikennelakia on ehdottomasti noudatettava. Maastoliikennettä ei sallita.</p></li>
+      <li><span class="rule-num">5 §</span><p data-i18n="rp5">Ympäristöön ei saa jättää roskia. Kunkin alueella kalastavan on osaltaan huolehdittava roskien poisviennistä. <b>Kalanperkuujätteitä ei saa jättää veteen, roskiin eikä lähiympäristöön.</b></p></li>
+      <li><span class="rule-num">6 §</span><p data-i18n="rp6">Näitä sääntöjä sekä kalastuslakia ja -asetuksia on ehdottomasti noudatettava. Kalastuksen valvonnasta huolehtivat kalastuksenvalvojat. Kalastusta harjoittava on velvollinen esittämään kalastuksenvalvojalle selvityksen henkilöllisyydestään: henkilöllisyystodistuksen tai muun valokuvallisen asiakirjan, esim. passin, kuvallisen Kela-kortin, ajokortin tai poliisin myöntämän henkilökortin. Kalastuslain, kalastusasetuksen tai lammen sääntöjen rikkomisesta seuraa mahdollisten oikeustoimien lisäksi kalastusluvan menettäminen.</p></li>
+      <li><span class="rule-num">7 §</span><p data-i18n="rp7">Storträskin kalastuslupa sekä todistus valtion kalastonhoitomaksun suorittamisesta on pidettävä kalastettaessa mukana. Storträskin lupa vaaditaan kaikilta. Kalastonhoitomaksua ei vaadita alle 18-vuotiailta eikä 65 vuotta täyttäneiltä, eikä kalastuslain 79 §:n tarkoittamassa jäältä tapahtuvassa pilkkimisessä. Huom. ootto-onginta ei ole lain mukaan pilkintää, joten se vaatii valtion kalastonhoitomaksun suorittamisen.</p></li>
+      <li><span class="rule-num">8 §</span><p data-i18n="rp8">Jäältä kalastettaessa kairan halkaisijan on oltava vähintään 5 tuumaa (125 mm).</p></li>
+      <li><span class="rule-num">9 §</span><p data-i18n="rp9">Erityiseen käyttöön otetulla alueella – etelärannan nuotiopaikan ympäristöön merkityllä rauhoitusalueella – kalastus on ehdottomasti kielletty. Alue on varattu erityiskäyttöön, ja myös telttailu on rauhoitusalueella kielletty.</p></li>
+      <li><span class="rule-num">10 §</span><p data-i18n="rp10">Läänikohtainen viehekalastuslupa ei oikeuta kalastamaan alueella, eikä myöskään jokamiehenoikeudella tapahtuva onkiminen ja pilkkiminen ole luvallista. ELY-keskuksen päätös VARELY/6835/2025. Voimassa 1.1.2026–31.12.2026.</p></li>
+    </ol>
+    <div class="rules-actions">
+      <a class="btn" href="index.html" data-i18n="rules_back">← Takaisin etusivulle</a>
+      <a class="btn ghost" href="https://stortrask.com/kalastusmaaraykset_2025.pdf" target="_blank" rel="noopener" data-i18n="pdf_btn">Kalastusmääräykset (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="dot"></span>Storträsk</a>
+        <p data-i18n="f_about">Kirjolohilampi Sipoonkorven kansallispuiston kupeessa. Lupatulot käytetään kokonaisuudessaan kalojen istutuksiin ja alueen ylläpitoon.</p>
+      </div>
+      <div>
+        <h4 data-i18n="f_contact">Yhteystiedot</h4>
+        <a href="tel:+358451020720" data-i18n="f_c1">Kalastuksenhoitoyhdistys · 045 1020 720</a>
+        <a href="mailto:stortrasks@gmail.com">stortrasks@gmail.com</a>
+        <a href="mailto:stortrasks@gmail.com" data-i18n="f_c3">Palaute sähköpostilla</a>
+      </div>
+      <div>
+        <h4 data-i18n="f_links">Linkit</h4>
+        <a href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="f_l1">Osta lupa – Kalakortti.com</a>
+        <a href="saannot.html" data-i18n="f_l_rules">Kalastussäännöt</a>
+        <a href="https://stortrask.com/kalastusmaaraykset_2025.pdf" target="_blank" rel="noopener" data-i18n="f_l2">Kalastusmääräykset (PDF)</a>
+        <a href="https://stortrask.com/ilmoitustaulu.html" target="_blank" rel="noopener" data-i18n="f_l3">Ilmoitustaulu</a>
+        <a href="https://stortrask.com/toimintaammetukeneet.html" target="_blank" rel="noopener" data-i18n="f_l4">Toimintaamme tukeneet</a>
+      </div>
+    </div>
+    <p class="footer-bottom" data-i18n="f_bottom">Häiriötilanteissa ja virhemaksuihin liittyvissä asioissa ota yhteyttä numeroon 045 1020 720 viimeistään ennen luvan alkamisajankohtaa.</p>
+    <p class="footer-copy">© 2026 Storträsk · <a href="mailto:seise@seise.org">Matti Seise</a> · <a href="https://www.seise.org" target="_blank" rel="noopener">www.seise.org</a></p>
+  </div>
+</footer>
+
+<!-- Lupamodaali -->
+<div class="modal-root" id="permit-modal" aria-hidden="true">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="m-close" type="button" data-close data-i18n-aria="m_close" aria-label="Sulje">×</button>
+    <h3 id="m-title" data-i18n="m_title">Osta kalastuslupa</h3>
+    <p class="m-sub" data-i18n="m_sub">Storträsk · Sipoonkorven kansallispuisto</p>
+    <span class="m-label" data-i18n="m_choose">Valitse lupa</span>
+    <div class="m-opts">
+      <label class="m-opt"><input type="radio" name="permit" value="adult" checked>
+        <span><span class="m-opt-name" data-i18n="adult">Aikuinen</span><br><span class="m-opt-desc" data-i18n="m_12h">12 tunnin lupa · 2 kalaa</span></span>
+        <span class="m-opt-price">16 €</span></label>
+      <label class="m-opt"><input type="radio" name="permit" value="youth">
+        <span><span class="m-opt-name" data-i18n="youth">Nuori, alle 18 v</span><br><span class="m-opt-desc" data-i18n="m_12h">12 tunnin lupa · 2 kalaa</span></span>
+        <span class="m-opt-price">10 €</span></label>
+      <label class="m-opt"><input type="radio" name="permit" value="rod">
+        <span><span class="m-opt-name" data-i18n="rod">Lisävapa</span><br><span class="m-opt-desc" data-i18n="ice_only">Sallittu vain jäältä kalastettaessa</span></span>
+        <span class="m-opt-price">5 €</span></label>
+    </div>
+    <div class="m-summary"><span data-i18n="m_total">Yhteensä</span><b id="m-total">16 €</b></div>
+    <a class="btn" id="m-continue" href="https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256" target="_blank" rel="noopener" data-i18n="m_continue">Siirry maksamaan – Kalakortti.com</a>
+    <p class="m-fine" data-i18n="m_note">Maksu tapahtuu Kalakortti.com-verkkopalvelussa. Lupa on henkilökohtainen.</p>
+    <p class="m-fine" data-i18n="m_fee">Muista myös valtion <a href="https://www.eraluvat.fi/kalastus/kalastonhoitomaksu.html" target="_blank" rel="noopener">kalastonhoitomaksu</a> (18–69-vuotiaat).</p>
+    <p class="m-fine" data-i18n="m_paper">Paperiluvan voi ostaa Cafe Kuusijärvestä, Kuusijärventie 3, Vantaa.</p>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="rules-i18n.js"></script>
+<script src="site.js"></script>
+
+</body>
+</html>
