@@ -1,0 +1,24 @@
+# Storträsk
+
+> Storträsk on istutettu kirjolohilampi Sipoonkorven kansallispuistossa Vantaalla (60.2715 N, 25.1590 E). Talkoovoimin ylläpidetty kalastuskohde, jonne johtaa esteetön reitti. Kirjolohta istutetaan tuhansia kiloja vuodessa. / Storträsk is a stocked rainbow trout pond in Sipoonkorpi National Park, Vantaa, Finland, maintained by volunteers and reachable via an accessible trail.
+
+## Perustiedot / Key facts
+
+- Sijainti / Location: Sipoonkorven kansallispuisto, Vantaa, Suomi. Pysäköinti Tasakalliontien alussa (60.280153, 25.158477), josta 2,2 km esteetön sorareitti lammelle.
+- Kalastuslupa / Fishing permit: aikuinen 16 € (12 h, 2 lohensukuista kalaa), alle 18 v 10 €, lisävapa jäältä kalastettaessa 5 €. Vuorokausikiintiö 4 lohensukuista kalaa. Lupa on henkilökohtainen ja ostettava etukäteen.
+- Luvanmyynti / Permit sales: verkossa https://www.kalakortti.com/luvan_tilaus/shopdisplayproducts.asp?id=256 sekä Cafe Kuusijärvi (Kuusijärventie 3, 01260 Vantaa). Vanha pankkisiirtokäytäntö poistui 1.5.2024.
+- Kalastonhoitomaksu: pakollinen 18–69-vuotiailta ennen luvan ostoa (https://www.eraluvat.fi/kalastus/kalastonhoitomaksu.html).
+- Kalasto / Fish stock: kirjolohi (istutetaan tuhansia kiloja vuodessa), taimen, nieriä, siika, luontaiset ahven- ja haukikannat.
+- Säännöt / Rules: kalastus vain vapavälineillä; veneet, kelluntavälineet ja pyydystä ja päästä -kalastus kielletty; kalastuskielto 15.4.–toukokuun toinen lauantai. Täydet säännöt: https://stortrask.netlify.app/saannot.html
+- Palvelut / Amenities: kaksi tulipaikkaa (pohjoisrannan keittokatos ja etelärannan tulentekopaikka — tulenteko sallittu vain näillä), kaksi käymälää, pitkospuut lammen ympäri.
+- Yhteystiedot / Contact: Storträskin kalastuksenhoitoyhdistys, stortrasks@gmail.com, +358 45 1020 720.
+- Kielet / Languages: sivusto saatavilla suomeksi, englanniksi, ruotsiksi, viroksi, venäjäksi, ukrainaksi ja arabiaksi (kielivalinta sivun yläreunassa).
+
+## Sivut / Pages
+
+- [Etusivu / Home](https://stortrask.netlify.app/): lampi ja kalasto, luvat ja hinnat, sääntötiivistelmä, saapumisohjeet karttoineen, galleria, yhteystiedot.
+- [Kalastussäännöt / Fishing rules](https://stortrask.netlify.app/saannot.html): viralliset kalastusmääräykset (10 §), voimassa 1.1.2026–31.12.2026. ELY-päätös VARELY/6835/2025.
+
+## Muualla / Elsewhere
+
+- [Reittikuvaus – Luontoon.fi](https://www.luontoon.fi/fi/reitit/stortrask-vaativa-esteeton-reitti-vantaa-191974): Metsähallituksen virallinen reittisivu.

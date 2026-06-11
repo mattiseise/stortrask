@@ -36,6 +36,15 @@ Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/
 - Merkit: P-paikka ja taukopaikka, tooltipit kaikilla 7 kielellä.
 - Mobiilissa yhden sormen raahaus on pois päältä (sivun vieritys ei jää jumiin karttaan); zoom toimii napeista.
 
+## SEO ja GEO
+
+- **Strukturoitu data (JSON-LD)**: index.html:ssä WebSite + Organization + TouristAttraction (geo-koordinaatit, palvelut) + Product (lupahinnat tarjouksina); saannot.html:ssä WebPage + BreadcrumbList.
+- **Canonical**, geo-metatagit (geo.position, ICBM), täydet OG/Twitter-tagit molemmilla sivuilla.
+- `sitemap.xml` ja `robots.txt` (kaikki botit sallittu, myös AI-indeksoijat).
+- `llms.txt` — tiivis faktakooste AI-hakukoneille (GEO): sijainti, hinnat, säännöt, yhteystiedot.
+- Huom: hreflang-tageja ei voi käyttää, koska kieliversiot ovat samassa URL:ssa (JS-vaihto). Hakukoneet indeksoivat suomenkielisen sisällön; muut kielet ovat käyttäjille.
+- **Kun domain vaihtuu** (esim. stortrask.com): päivitä canonical-, og:url-, og:image-osoitteet (molemmat sivut), sitemap.xml, robots.txt ja JSON-LD-blokkien URL:t sekä llms.txt — kaikissa nyt `stortrask.netlify.app`.
+
 ## Julkaisu Netlifyyn
 
 1. Luo GitHub-repo ja pushaa: `git remote add origin <repo-url> && git push -u origin main`
@@ -49,7 +58,6 @@ Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/
   1. Jos valinta ≠ Usva: kopioi valitun teeman muuttujat `styles.css`:n `:root`-blokkiin
   2. Poista `VÄLIAIKAINEN`-kommenteilla merkityt kohdat: teemablokit styles.css:stä, teemavaihdin molempien sivujen navista ja teemalohko site.js:n lopusta
   3. Iltahämärä-teeman tummat kontrastikorjaukset (`[data-theme="iltahamara"]` -säännöt) voi poistaa, jos teemaksi ei tule Iltahämärä
-- [ ] **Päivitä `og:url` ja `og:image`** index.html:n headissa lopulliseen domainiin (nyt placeholder `stortrask.netlify.app`)
 - [ ] Jos otat oman domainin (esim. stortrask.com): Netlify → Domain settings, ja varmista että vanhan sivun PDF (`kalastusmaaraykset_2025.pdf`) sekä `ilmoitustaulu.html` ja `toimintaammetukeneet.html` joko siirretään tähän repoon tai pidetään toimivina — sivut linkittävät niihin absoluuttisesti stortrask.comiin
 - [ ] Sääntösivun PDF-nappi osoittaa vanhaan `kalastusmaaraykset_2025.pdf`-tiedostoon; päivitä kun 2026-PDF on saatavilla
 

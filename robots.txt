@@ -1,2 +1,6 @@
+# Storträsk — kaikki botit sallittu, myös AI-hakukoneet (GPTBot, ClaudeBot,
+# PerplexityBot, Google-Extended jne.)
 User-agent: *
 Allow: /
+
+Sitemap: https://stortrask.netlify.app/sitemap.xml
