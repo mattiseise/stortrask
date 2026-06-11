@@ -8,6 +8,8 @@
   window.STORTRASK_I18N = {
 
   fi: {
+    map_parking: 'Pysäköinti · Tasakalliontie',
+    map_rest: 'Taukopaikka ja tulipaikat',
     hero_credit: 'Kuva: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'Täydelliset kalastussäännöt',
     f_l_rules: 'Kalastussäännöt',
@@ -69,7 +71,7 @@
     s3t: 'Kävele sorareittiä lammelle', s3p: 'Rannan taukopaikalla voi syödä eväitä ja ihailla erämaisia näkymiä.',
     s4t: 'Kierrä lampi ja etsi oma apajasi', s4p: 'Koko lammen rantaviiva on kalastettavissa. Kalat liikkuvat aktiivisesti, joten paikan vaihtaminen kannattaa usein. Pitkospuut helpottavat lammen kiertämistä ja uusien ottipaikkojen löytämistä.',
     maps_btn: 'Avaa Google Maps', route_btn: 'Reittikuvaus – Luontoon.fi',
-    map_caption: 'Metsähallituksen Retkikartta · esteetön reitti parkkipaikalta lammelle',
+    map_caption: 'Esteetön reitti pysäköintialueelta lammelle · pitkospuut kiertävät lammen',
     map_parking: 'Tasakalliontie', map_board: 'ilmoitustaulu',
     map_fire_s: 'tulipaikka, eteläranta', map_fire_n: 'tulipaikka, pohjoisranta',
     map_duck: 'pitkospuut', map_scale: 'ei mittakaavassa',
@@ -86,6 +88,8 @@
   },
 
   en: {
+    map_parking: 'Parking · Tasakalliontie',
+    map_rest: 'Rest area and campfire sites',
     hero_credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'Full fishing rules',
     f_l_rules: 'Fishing rules',
@@ -147,7 +151,7 @@
     s3t: 'Walk the gravel trail to the pond', s3p: 'At the lakeside rest spot you can have a picnic and admire the wilderness views.',
     s4t: 'Loop the pond and find your spot', s4p: 'The entire shoreline of the pond is fishable. The fish move actively, so changing spots often pays off. The duckboards make it easy to walk around the pond and find new productive spots.',
     maps_btn: 'Open Google Maps', route_btn: 'Trail details – Luontoon.fi',
-    map_caption: 'Metsähallitus Excursionmap · accessible trail from the car park to the pond',
+    map_caption: 'Accessible trail from the parking area to the pond · duckboards circle the pond',
     map_parking: 'Tasakalliontie', map_board: 'notice board',
     map_fire_s: 'campfire site, south shore', map_fire_n: 'campfire site, north shore',
     map_duck: 'duckboards', map_scale: 'not to scale',
@@ -164,6 +168,8 @@
   },
 
   sv: {
+    map_parking: 'Parkering · Tasakalliontie',
+    map_rest: 'Rastplats och eldplatser',
     hero_credit: 'Foto: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.sv" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'Fullständiga fiskeregler',
     f_l_rules: 'Fiskeregler',
@@ -225,7 +231,7 @@
     s3t: 'Gå grusleden fram till träsket', s3p: 'Vid rastplatsen på stranden kan du äta matsäck och njuta av ödemarksvyerna.',
     s4t: 'Gå runt träsket och hitta din plats', s4p: 'Hela dammens strandlinje går att fiska. Fisken rör sig aktivt, så det lönar sig ofta att byta plats. Spängerna gör det lätt att gå runt dammen och hitta nya huggplatser.',
     maps_btn: 'Öppna Google Maps', route_btn: 'Ledbeskrivning – Luontoon.fi',
-    map_caption: 'Forststyrelsens Utflyktskarta · tillgänglig led från parkeringen till träsket',
+    map_caption: 'Tillgänglig led från parkeringen till dammen · spänger runt dammen',
     map_parking: 'Tasakalliontie', map_board: 'anslagstavla',
     map_fire_s: 'eldplats, södra stranden', map_fire_n: 'eldplats, norra stranden',
     map_duck: 'spångar', map_scale: 'ej skalenlig',
@@ -242,6 +248,8 @@
   },
 
   et: {
+    map_parking: 'Parkla · Tasakalliontie',
+    map_rest: 'Puhkekoht ja lõkkekohad',
     hero_credit: 'Foto: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.et" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'Täielikud kalastusreeglid',
     f_l_rules: 'Kalastusreeglid',
@@ -303,7 +311,7 @@
     s3t: 'Kõnni kruusarada mööda tiigini', s3p: 'Kalda puhkekohas saab einestada ja nautida ürgloodust.',
     s4t: 'Tee tiigile ring peale ja leia oma püügikoht', s4p: 'Kogu tiigi kaldajoon on kalastatav. Kalad liiguvad aktiivselt, mistõttu tasub sageli kohta vahetada. Laudteed teevad tiigi ümber liikumise ja uute püügikohtade leidmise lihtsaks.',
     maps_btn: 'Ava Google Maps', route_btn: 'Raja kirjeldus – Luontoon.fi',
-    map_caption: 'Metsähallituse Retkikartta · ligipääsetav rada parklast tiigini',
+    map_caption: 'Ligipääsetav rada parklast tiigini · laudteed ümbritsevad tiiki',
     map_parking: 'Tasakalliontie', map_board: 'teadetetahvel',
     map_fire_s: 'lõkkekoht, lõunakallas', map_fire_n: 'lõkkekoht, põhjakallas',
     map_duck: 'laudtee', map_scale: 'pole mõõtkavas',
@@ -320,6 +328,8 @@
   },
 
   ru: {
+    map_parking: 'Парковка · Tasakalliontie',
+    map_rest: 'Место отдыха и костровища',
     hero_credit: 'Фото: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'Полные правила рыбалки',
     f_l_rules: 'Правила рыбалки',
@@ -381,7 +391,7 @@
     s3t: 'Идите по гравийной тропе к пруду', s3p: 'На стоянке у берега можно перекусить и полюбоваться дикой природой.',
     s4t: 'Обойдите пруд и найдите своё место', s4p: 'Ловить можно по всей береговой линии пруда. Рыба активно перемещается, поэтому часто стоит менять место. Деревянные настилы облегчают обход пруда и поиск новых уловистых мест.',
     maps_btn: 'Открыть Google Maps', route_btn: 'Описание тропы – Luontoon.fi',
-    map_caption: 'Карта Metsähallitus Retkikartta · доступная тропа от парковки до пруда',
+    map_caption: 'Доступный маршрут от парковки до пруда · настилы вокруг пруда',
     map_parking: 'Tasakalliontie', map_board: 'инфостенд',
     map_fire_s: 'костровое место, южный берег', map_fire_n: 'костровое место, северный берег',
     map_duck: 'настилы', map_scale: 'без масштаба',
@@ -398,6 +408,8 @@
   },
 
   uk: {
+    map_parking: 'Парковка · Tasakalliontie',
+    map_rest: 'Місце відпочинку та вогнища',
     hero_credit: 'Фото: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'Повні правила риболовлі',
     f_l_rules: 'Правила риболовлі',
@@ -459,7 +471,7 @@
     s3t: 'Ідіть гравійною стежкою до ставка', s3p: 'На береговій стоянці можна перекусити й помилуватися дикою природою.',
     s4t: 'Обійдіть ставок і знайдіть своє місце', s4p: 'Ловити можна вздовж усієї берегової лінії ставка. Риба активно переміщується, тож часто варто змінювати місце. Дерев\'яні настили полегшують обхід ставка та пошук нових кльових місць.',
     maps_btn: 'Відкрити Google Maps', route_btn: 'Опис стежки – Luontoon.fi',
-    map_caption: 'Карта Metsähallitus Retkikartta · доступна стежка від парковки до ставка',
+    map_caption: 'Доступний маршрут від парковки до ставка · настили навколо ставка',
     map_parking: 'Tasakalliontie', map_board: 'інфостенд',
     map_fire_s: 'багаття, південний берег', map_fire_n: 'багаття, північний берег',
     map_duck: 'настили', map_scale: 'не в масштабі',
@@ -476,6 +488,8 @@
   },
 
   ar: {
+    map_parking: 'موقف السيارات · Tasakalliontie',
+    map_rest: 'استراحة ومواقع النار',
     hero_credit: 'الصورة: <a href="https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg" target="_blank" rel="noopener">Simo Räsänen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener">CC BY-SA 4.0</a>',
     all_rules_btn: 'قواعد الصيد الكاملة',
     f_l_rules: 'قواعد الصيد',
@@ -537,7 +551,7 @@
     s3t: 'امشِ على مسار الحصى حتى البحيرة', s3p: 'في استراحة الشاطئ يمكنك تناول وجبة خفيفة والاستمتاع بالمناظر البرية.',
     s4t: 'طُف حول البحيرة واعثر على مكانك', s4p: 'يمكن الصيد على طول الخط الساحلي للبحيرة بأكمله. تتحرك الأسماك بنشاط، لذا غالبًا ما يُجدي تغيير الموقع. وتسهّل الممرات الخشبية الدوران حول البحيرة والعثور على مواقع صيد جديدة.',
     maps_btn: 'افتح خرائط Google', route_btn: 'وصف المسار – Luontoon.fi',
-    map_caption: 'خريطة Metsähallitus Retkikartta · مسار ميسّر من الموقف إلى البحيرة',
+    map_caption: 'مسار ميسّر من موقف السيارات إلى البحيرة · ممرات خشبية حول البحيرة',
     map_parking: 'Tasakalliontie', map_board: 'لوحة الإعلانات',
     map_fire_s: 'موقع نار، الشاطئ الجنوبي', map_fire_n: 'موقع نار، الشاطئ الشمالي',
     map_duck: 'ممرات خشبية', map_scale: 'ليس بمقياس',

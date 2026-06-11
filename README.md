@@ -25,7 +25,12 @@ Ilmakuva: Simo Räsänen (Ximonic), [Wikimedia Commons](https://commons.wikimedi
 
 ## Kartta
 
-Saapuminen-osion Retkikartta-iframe on kohdistettu reitille parametreilla `zoomLevel=8&coord=398081_6683644` (sama näkymä kuin luontoon.fi-reittisivulla). Kartan kieli seuraa sivun kieltä (fi/sv → sellaisenaan, muut → en).
+Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/`):
+
+- **Taustakartta**: Maanmittauslaitoksen taustakartta Kapsin tile-peilin kautta (`tiles.kartat.kapsi.fi`). Jos haluat virallisen lähteen, hae ilmainen API-avain MML:n avoin-karttakuva-palvelusta ja vaihda tile-URL site.js:ssä.
+- **Reittigeometria**: `route-data.js` — esteetön reitti (191974) ja lammen kiertävät pitkospuut (150487), lähde Metsähallituksen avoin data (luontoon.fi). Näkymä rajautuu automaattisesti reittiin (sama rajaus kuin luontoon.fi-reittisivulla).
+- Merkit: P-paikka ja taukopaikka, tooltipit kaikilla 7 kielellä.
+- Mobiilissa yhden sormen raahaus on pois päältä (sivun vieritys ei jää jumiin karttaan); zoom toimii napeista.
 
 ## Julkaisu Netlifyyn
 

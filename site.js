@@ -44,13 +44,8 @@
     if (document.body.getAttribute('data-page') === 'saannot' && dict.rules_page_title) {
       document.title = dict.rules_page_title;
     }
-    // Retkikartta seuraa kieltä (fi/sv → sellaisenaan, muut → en)
-    var map = document.getElementById('retkikartta');
-    if (map) {
-      var mapLang = (lang === 'fi' || lang === 'sv') ? lang : 'en';
-      var src = 'https://www.retkikartta.fi/?id=191974&zoomLevel=8&coord=398081_6683644&lang=' + mapLang;
-      if (map.getAttribute('src') !== src) map.setAttribute('src', src);
-    }
+    // Karttamerkkien tekstit seuraavat kieltä
+    if (window.stortraskUpdateMapLang) window.stortraskUpdateMapLang(dict);
     // Modaalin maksulinkki seuraa kieltä
     var mc = document.getElementById('m-continue');
     if (mc) mc.setAttribute('href', kalakorttiUrl(lang));
@@ -117,6 +112,56 @@
         totalEl.textContent = PRICES[input.value] || PRICES.adult;
       });
     });
+  }
+
+  /* ---------- Reittikartta (Leaflet + MML-taustakartta) ---------- */
+  var mapEl = document.getElementById('trail-map');
+  if (mapEl && window.L && window.STORTRASK_ROUTES) {
+    var mainFeat = null, loopFeat = null;
+    window.STORTRASK_ROUTES.features.forEach(function (f) {
+      if (f.properties.kind === 'main') mainFeat = f;
+      if (f.properties.kind === 'loop') loopFeat = f;
+    });
+
+    var trailMap = L.map(mapEl, {
+      scrollWheelZoom: false,            // sivun vieritys ei tartu karttaan
+      dragging: !L.Browser.mobile,       // mobiilissa vieritys sormella ohi kartan
+      tap: false,
+      attributionControl: true
+    });
+    trailMap.attributionControl.setPrefix(false);
+
+    L.tileLayer('https://tiles.kartat.kapsi.fi/taustakartta/{z}/{x}/{y}.jpg', {
+      maxZoom: 18,
+      attribution: 'Reitti © <a href="https://www.luontoon.fi/fi/reitit/stortrask-vaativa-esteeton-reitti-vantaa-191974" target="_blank" rel="noopener">Metsähallitus</a> · Kartta © <a href="https://www.maanmittauslaitos.fi/" target="_blank" rel="noopener">Maanmittauslaitos</a>'
+    }).addTo(trailMap);
+
+    // Lammen kiertävät pitkospuut (ohut katkoviiva)
+    var loopLayer = L.geoJSON(loopFeat, {
+      style: { color: '#8a5a2b', weight: 2.5, opacity: 0.75, dashArray: '5 6' }
+    }).addTo(trailMap);
+    // Esteetön päreitti (valkoinen reunus + ruskea viiva, kuten luontoon.fi)
+    L.geoJSON(mainFeat, { style: { color: '#ffffff', weight: 8, opacity: 0.9 } }).addTo(trailMap);
+    var mainLayer = L.geoJSON(mainFeat, { style: { color: '#8a5a2b', weight: 4.5, opacity: 1 } }).addTo(trailMap);
+
+    // Merkit: P-paikka reitin alussa, taukopaikka lammen rannassa
+    function squareIcon(bg, label) {
+      return L.divIcon({
+        className: 'map-pin',
+        html: '<span style="background:' + bg + '">' + label + '</span>',
+        iconSize: [26, 26], iconAnchor: [13, 13]
+      });
+    }
+    var parkingMarker = L.marker([60.280864, 25.156229], { icon: squareIcon('#1f62c8', 'P') }).addTo(trailMap);
+    var restMarker = L.marker([60.272411, 25.15926], { icon: squareIcon('#8a5a2b', '⌂') }).addTo(trailMap);
+
+    // Rajaus päreittiin pienellä marginaalilla — sama näkymä kuin luontoon.fi:ssä
+    trailMap.fitBounds(mainLayer.getBounds(), { padding: [28, 28] });
+
+    window.stortraskUpdateMapLang = function (dict) {
+      parkingMarker.unbindTooltip().bindTooltip(dict.map_parking || 'Pysäköinti', { direction: 'right', offset: [14, 0] });
+      restMarker.unbindTooltip().bindTooltip(dict.map_rest || 'Taukopaikka', { direction: 'right', offset: [14, 0] });
+    };
   }
 
   /* ---------- Kielen alustus ---------- */
