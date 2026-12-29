@@ -1,6 +1,6 @@
 # Storträsk — stortrask.com
 
-Monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivusto Storträskin kirjolohilammelle Sipoonkorven kansallispuistossa. Staattinen sivusto ilman build-steppiä.
+Monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivusto Storträskin kirjolohilammelle Sipoonkorven kansallispuistossa. Sivut toimivat staattisina. Uusien istutuskuvien julkaisu ja haku käyttävät Netlifyn palvelintoimintoja.
 
 ## Rakenne
 
@@ -31,7 +31,16 @@ Ilmakuva: Simo Räsänen (Ximonic), [Wikimedia Commons](https://commons.wikimedi
 
 Etelärannan ohjeellinen rajaus ja tapahtumien suodatus ovat tiedostossa `pond.js`. Aikajana on etusivun HTML:ssä. Istutuspäivät on luettu [valokuvien](https://stortrask.com/kuvat.html) päiväyksistä.
 
-Istutuskuvat ovat hakemistossa `photos/istutukset/` muodossa `VVVV-KK-PP.jpg`. Uutta päivää varten kopioi aikajanan istutusrivi, päivitä päivämäärä ja vaihda sekä kuvan että linkin polku. Kuvien selaus seuraa rivien järjestystä. Syyskuun 7. päivän 2026 kuva on alkuperäisessä galleriassa nimellä `7376.JPG`.
+## Uuden istutuskuvan julkaiseminen
+
+1. Avaa [istutusten ylläpito](https://stortrask.netlify.app/istutukset/) ja syötä oma julkaisukoodisi. Ylläpitäjä luo ja peruu julkaisukoodeja kohdassa **Julkaisuoikeudet**.
+2. Valitse kuva. Tarkista ehdotettu päivä tai syötä se itse. Selain tarkistaa kuvaustiedot, päiväleiman ja lopuksi tiedostonimen. Epävarmaa päivää ei korvata latauspäivällä.
+3. Paina **Julkaise istutus**. Kuva ja päivämäärä tulevat Netlify- ja GitHub Pages -sivujen aikajanoille seuraavalla sivulatauksella. Julkaise vain kuvia, joihin on lupa. Alkuperäiset säilytetään erikseen.
+4. Jos päivä tai kuva meni väärin, ylläpitäjä voi poistaa uuden merkinnän kohdasta **Julkaistut istutukset** ja lisätä sen uudelleen. Yhdelle päivälle voi julkaista yhden kuvan.
+
+Uudet kuvat tallennetaan Netlify Blobsin sivustokohtaiseen varastoon, joka säilyy sivustopäivitysten yli. Säilytä Netlify-projekti käytössä myös GitHub Pages -versiota käytettäessä. Vanhojen kahdeksan kuvan varakopio on sivuilla hakemistossa `photos/istutukset/`. Niiden päivät on suojattu palvelimella tiedostossa `netlify/lib/gallery.mjs`.
+
+Ylläpitokoodia ei tallenneta GitHubiin. Sen vaihtoa varten luo uusi satunnainen 24 tavun arvo, esitä se base64url-muodossa ja vaihda tämän merkkijonon SHA-256-tiiviste tiedostoon `netlify/lib/owner.mjs`. Julkaise uudelleen. Älä tallenna varsinaista koodia sivuston tiedostoihin.
 
 Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/`):
 
@@ -51,10 +60,7 @@ Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/
 
 ## Julkaisu Netlifyyn
 
-1. Luo GitHub-repo ja pushaa: `git remote add origin <repo-url> && git push -u origin main`
-2. Netlify: **Add new site → Import an existing project** → valitse repo
-3. Build-asetukset: ei build-komentoa, publish directory `.` (netlify.toml hoitaa tämän)
-4. Jokainen push `main`-haaraan julkaisee automaattisesti
+Käytä Node.js-versiota 22.12 tai uudempaa. Aja `npm ci`, `npm test` ja `npm run build`. Netlify julkaisee `main`-haarasta `dist`-hakemiston ja `netlify/functions`-toiminnot. Pelkkä tiedostopalvelin ei käynnistä palvelintoimintoja.
 
 ## TODO ennen lopullista julkaisua
 
