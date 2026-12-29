@@ -228,7 +228,7 @@
         <button type="button" data-filter="stock" data-i18n="stock" aria-controls="timeline">Istutukset</button>
         <button type="button" data-filter="monitoring" data-i18n="monitoring" aria-controls="timeline">Valvonta</button>
       </div>
-      <a href="https://stortrask.com/kuvat.html" target="_blank" rel="noopener"><span data-i18n="photos">Katso istutuskuvat</span> ↗</a>
+      <a id="open-stock" href="https://stortrask.com/kuvat.html" data-i18n="photos">Katso istutuskuvat</a>
     </div>
     <div>
       <ol id="timeline" aria-live="polite">
@@ -237,19 +237,71 @@
         <li data-kind="monitoring"><time datetime="2027-08-07">7.8.2027</time><b data-i18n="test">TESTI</b><strong data-i18n="monitoring_title">Tehostettu kalastuksenvalvonta</strong></li>
         <li data-kind="events"><time datetime="2027-06-12">12.6.2027</time><b data-i18n="test">TESTI</b><strong data-i18n="junior">Juniorit lammella</strong></li>
         <li data-kind="monitoring"><time datetime="2027-05-15">15.5.2027</time><b data-i18n="test">TESTI</b><strong data-i18n="monitoring_title">Tehostettu kalastuksenvalvonta</strong></li>
-        <li data-kind="stock"><time datetime="2026-12-07">7.12.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-11-18">18.11.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-10-21">21.10.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-09-29">29.9.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-09-07">7.9.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-08-18">18.8.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-06-23">23.6.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
-        <li data-kind="stock"><time datetime="2026-06-08">8.6.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-12-07.jpg">
+            <span><time datetime="2026-12-07">7.12.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-12-07.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-11-18.jpg">
+            <span><time datetime="2026-11-18">18.11.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-11-18.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-10-21.jpg">
+            <span><time datetime="2026-10-21">21.10.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-10-21.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-09-29.jpg">
+            <span><time datetime="2026-09-29">29.9.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-09-29.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-09-07.jpg">
+            <span><time datetime="2026-09-07">7.9.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-09-07.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-08-18.jpg">
+            <span><time datetime="2026-08-18">18.8.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-08-18.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-06-23.jpg">
+            <span><time datetime="2026-06-23">23.6.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-06-23.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li data-kind="stock">
+          <a class="stock-photo" href="photos/istutukset/2026-06-08.jpg">
+            <span><time datetime="2026-06-08">8.6.2026</time><strong data-i18n="stock_title">Kirjolohen istutus</strong></span>
+            <span class="stock-thumb"><img src="photos/istutukset/2026-06-08.jpg" width="600" height="450" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
       </ol>
       <button type="button" id="show-events" aria-controls="timeline" hidden>Näytä lisää</button>
     </div>
   </div>
 </section>
+<dialog id="stock-view" aria-labelledby="stock-heading" aria-describedby="stock-date">
+  <div class="stock-bar">
+    <strong id="stock-heading" data-i18n="stock_title">Kirjolohen istutus</strong>
+    <button type="button" class="stock-close" data-i18n-aria="m_close" aria-label="Sulje" autofocus>×</button>
+  </div>
+  <img class="stock-full" data-alt="stock_alt" alt="Istutusletku ulottuu rannalta Storträskiin." width="600" height="450">
+  <div class="stock-bar">
+    <button type="button" class="stock-prev" data-i18n-aria="prev" aria-label="Edellinen kuva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="stock-meta" aria-live="polite" aria-atomic="true"><time id="stock-date"></time><small dir="ltr"></small></div>
+    <button type="button" class="stock-next" data-i18n-aria="next" aria-label="Seuraava kuva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
 
 <section id="luvat" class="luvat">
   <div class="wrap">

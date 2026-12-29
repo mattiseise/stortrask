@@ -35,6 +35,59 @@
 #timeline strong {display:block; font-family:var(--font-display,var(--serif)); font-size:23px; line-height:1.25; margin-top:4px; hyphens:auto; overflow-wrap:anywhere}
 #timeline b {display:inline-block; font:700 12px/1.5 system-ui; background:#ffe5b4; color:#703600; letter-spacing:.04em; padding:2px 9px; border-radius:5px; margin-inline-start:12px}
 #show-events {margin-inline-start:32px}
+#timeline .stock-photo {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  max-width:32rem; text-decoration:none; border-radius:10px;
+}
+.stock-photo > :first-child {min-width:0}
+.stock-photo:hover strong,.stock-photo:focus-visible strong {text-decoration:underline; text-underline-offset:.18em}
+.stock-photo:focus-visible {outline:3px solid var(--tone); outline-offset:5px}
+.stock-thumb {
+  display:block; flex:none; width:clamp(84px,9vw,112px); aspect-ratio:4/3; position:relative;
+  border-radius:10px; overflow:hidden; background:var(--line); cursor:zoom-in;
+}
+.stock-thumb img {display:block; width:100%; height:100%; object-fit:cover}
+.stock-thumb::after {
+  content:""; position:absolute; inset-inline-end:5px; bottom:5px; width:25px; height:25px;
+  background:#10251ee6 center / 17px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M10 7v6M7 10h6m2 2 6 6'/%3E%3C/svg%3E");
+  border-radius:50%;
+}
+#stock-view {
+  width:min(600px,94vw,calc((100dvh - 152px)*4/3)); min-width:min(94vw,280px);
+  max-width:94vw; max-height:96dvh; padding:0; border:0; margin:auto; overflow:auto;
+  color:var(--ink); background:var(--bg-raise,var(--paper)); border-radius:16px;
+  box-shadow:0 12px 64px #0005; overscroll-behavior:contain;
+}
+#stock-view::backdrop {background:#061a19cc}
+body:has(#stock-view[open]) {overflow:hidden}
+.stock-full {
+  display:block; width:100%; height:auto; max-height:calc(96dvh - 140px); object-fit:contain;
+  background:#0f211f; touch-action:pan-y pinch-zoom;
+}
+.stock-bar {display:flex; align-items:center; justify-content:space-between; padding:10px 14px; gap:10px}
+.stock-bar strong {padding-inline-start:5px; font-size:17px; line-height:1.25; overflow-wrap:anywhere}
+.stock-bar button {
+  display:grid; place-items:center; flex:none; width:44px; height:44px; cursor:pointer;
+  background:transparent; color:inherit; border:1px solid var(--line); border-radius:50%;
+  font:28px/1 Arial,sans-serif; padding:0;
+}
+.stock-bar button:hover,.stock-bar button:focus-visible {background:var(--ink); color:white}
+.stock-bar button svg {width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+[dir=rtl] .stock-bar button svg {transform:scaleX(-1)}
+.stock-meta {text-align:center; font-size:16px; font-weight:600; line-height:1.4; font-variant-numeric:tabular-nums}
+.stock-meta small {display:block; font-size:13px; font-weight:400}
+@media(max-width:480px) {
+  #timeline .stock-photo {gap:10px}
+  .stock-thumb {width:clamp(68px,22vw,92px)}
+  #timeline .stock-photo strong {font-size:20px}
+  .stock-bar {padding-inline:10px}
+  .stock-meta {font-size:14px}
+}
+@media(max-height:500px) {
+  .stock-bar {padding-block:3px}
+  #stock-view {width:min(94vw,600px); max-height:100dvh}
+  .stock-full {max-height:calc(100dvh - 108px)}
+}
 @media(max-width:800px) {
   .zone-grid,.event-grid {grid-template-columns:minmax(0,1fr)}
   .zone-grid {margin-top:32px}

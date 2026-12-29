@@ -31,6 +31,8 @@ Ilmakuva: Simo Räsänen (Ximonic), [Wikimedia Commons](https://commons.wikimedi
 
 Etelärannan ohjeellinen rajaus ja tapahtumien suodatus ovat tiedostossa `pond.js`. Aikajana on etusivun HTML:ssä. Istutuspäivät on luettu [valokuvien](https://stortrask.com/kuvat.html) päiväyksistä.
 
+Istutuskuvat ovat hakemistossa `photos/istutukset/` muodossa `VVVV-KK-PP.jpg`. Uutta päivää varten kopioi aikajanan istutusrivi, päivitä päivämäärä ja vaihda sekä kuvan että linkin polku. Kuvien selaus seuraa rivien järjestystä. Syyskuun 7. päivän 2026 kuva on alkuperäisessä galleriassa nimellä `7376.JPG`.
+
 Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/`):
 
 - **Taustakartta**: OpenStreetMap (ei vaadi API-avainta; Kapsin MML-peili oli alhaalla 6/2026). Jos haluat luontoon.fi:n kaltaisen MML-taustakartan: hae ilmainen API-avain [avoin-karttakuva.maanmittauslaitos.fi](https://www.maanmittauslaitos.fi/rajapinnat/api-avaimen-ohje) ja vaihda site.js:n tile-URL muotoon `https://avoin-karttakuva.maanmittauslaitos.fi/avoin/wmts/1.0.0/taustakartta/default/WGS84_Pseudo-Mercator/{z}/{y}/{x}.png?api-key=AVAIN` (huom. {y}/{x}-järjestys) ja attribuutio Maanmittauslaitokselle.

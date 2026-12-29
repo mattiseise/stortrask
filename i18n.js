@@ -121,6 +121,10 @@
     zoom_in: "Lähennä",
     zoom_out: "Loitonna",
     stock_title: "Kirjolohen istutus",
+    stock_open: "Avaa istutuskuva",
+    stock_alt: "Istutusletku ulottuu rannalta Storträskiin.",
+    prev: "Edellinen kuva",
+    next: "Seuraava kuva",
     row_hint: "Valitse Kalakortti.comissa uudelleen rivi",
     shop: "Jatka Kalakortti.comiin"
   },
@@ -239,6 +243,10 @@
     zoom_in: "Zoom in",
     zoom_out: "Zoom out",
     stock_title: "Rainbow trout stocking",
+    stock_open: "Open stocking photo",
+    stock_alt: "A fish stocking hose runs from the shore into Storträsk.",
+    prev: "Previous photo",
+    next: "Next photo",
     row_hint: "In the Kalakortti.com shop, select this row again",
     shop: "Continue to Kalakortti.com"
   },
@@ -357,6 +365,10 @@
     zoom_in: "Zooma in",
     zoom_out: "Zooma ut",
     stock_title: "Utsättning av regnbåge",
+    stock_open: "Öppna bilden från utsättningen",
+    stock_alt: "En slang för fiskutsättning går från stranden ut i Storträsk.",
+    prev: "Föregående bild",
+    next: "Nästa bild",
     row_hint: "Välj den här raden igen på Kalakortti.com",
     shop: "Fortsätt till Kalakortti.com"
   },
@@ -475,6 +487,10 @@
     zoom_in: "Suurenda",
     zoom_out: "Vähenda",
     stock_title: "Vikerforelli asustamine",
+    stock_open: "Ava asustamise foto",
+    stock_alt: "Kalade asustamiseks kasutatav voolik ulatub kaldalt Storträski järve.",
+    prev: "Eelmine foto",
+    next: "Järgmine foto",
     row_hint: "Vali Kalakortti.com-is uuesti see rida",
     shop: "Edasi Kalakortti.com-i"
   },
@@ -593,6 +609,10 @@
     zoom_in: "Приблизить",
     zoom_out: "Отдалить",
     stock_title: "Выпуск радужной форели",
+    stock_open: "Открыть фото зарыбления",
+    stock_alt: "Шланг для выпуска рыбы тянется с берега в озеро Стортреск.",
+    prev: "Предыдущее фото",
+    next: "Следующее фото",
     row_hint: "На Kalakortti.com ещё раз выберите строку",
     shop: "Перейти на Kalakortti.com"
   },
@@ -711,6 +731,10 @@
     zoom_in: "Наблизити",
     zoom_out: "Віддалити",
     stock_title: "Випуск райдужної форелі",
+    stock_open: "Відкрити фото зариблення",
+    stock_alt: "Шланг для випуску риби тягнеться з берега в озеро Стортреск.",
+    prev: "Попереднє фото",
+    next: "Наступне фото",
     row_hint: "На Kalakortti.com ще раз виберіть рядок",
     shop: "Перейти до Kalakortti.com"
   },
@@ -829,6 +853,10 @@
     zoom_in: "تكبير",
     zoom_out: "تصغير",
     stock_title: "إطلاق أسماك تروتة قوس قزح",
+    stock_open: "فتح صورة إطلاق الأسماك",
+    stock_alt: "يمتد خرطوم إطلاق الأسماك من الشاطئ إلى بحيرة ستورتريسك.",
+    prev: "الصورة السابقة",
+    next: "الصورة التالية",
     row_hint: "في Kalakortti.com اختر هذا الصف مرة أخرى",
     shop: "متابعة إلى Kalakortti.com"
   }
