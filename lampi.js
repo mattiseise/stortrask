@@ -51,7 +51,7 @@ all('.gallery button').forEach(btn=>btn.onclick=()=>{
   one('#light p').textContent=pic.alt+(pic.src.endsWith('air.jpg')?' · © Simo Räsänen (Ximonic), CC BY-SA 4.0':' · © Matti Seise');
   light.showModal();
 });
-all('dialog').forEach(d=>{
+[permit,light].forEach(d=>{
   d.querySelector('.close').onclick=()=>d.close();
   d.onclick=e=>{ if(e.target===d && !d.matches(':hover')) d.close() };
 });

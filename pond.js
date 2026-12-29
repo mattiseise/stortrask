@@ -58,11 +58,73 @@
   }));
   if (more) more.onclick = () => { expanded = !expanded; refresh(); };
 
+  // Each stocking entry links directly to the photograph even without JavaScript.
+  const viewer = document.getElementById('stock-view');
+  const shots = Array.from(document.querySelectorAll('#timeline .stock-photo'));
+  const gallery = document.getElementById('open-stock');
+  if (viewer && viewer.showModal && shots.length) {
+    const photo = viewer.querySelector('.stock-full');
+    const date = viewer.querySelector('time');
+    const counter = viewer.querySelector('small');
+    let index = 0;
+    function display(target) {
+      index = (target + shots.length) % shots.length;
+      const link = shots[index];
+      const time = link.querySelector('time');
+      photo.src = link.href;
+      date.dateTime = time.dateTime;
+      date.textContent = time.textContent;
+      counter.textContent = (index + 1) + ' / ' + shots.length;
+    }
+    function connect(link, start) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', viewer.id);
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        display(start);
+        viewer.showModal();
+      });
+    }
+    shots.forEach(connect);
+    if (gallery) connect(gallery, 0);
+    viewer.querySelector('.stock-close').onclick = () => viewer.close();
+    viewer.querySelector('.stock-prev').onclick = () => display(index - 1);
+    viewer.querySelector('.stock-next').onclick = () => display(index + 1);
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    function move(right) {
+      const rtl = document.documentElement.dir === 'rtl';
+      display(index + (right !== rtl ? 1 : -1));
+    }
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(event.key === 'ArrowRight');
+      }
+    });
+    let start;
+    photo.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    photo.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(dx < 0);
+    }, {passive:true});
+  }
+
   window.updatePond = function (dict, lang) {
     labels = dict;
     const dates = new Intl.DateTimeFormat(lang, {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
     document.querySelectorAll('#timeline time').forEach(t => {
       t.textContent = dates.format(new Date(t.dateTime));
+    });
+    shots.forEach(link => {
+      link.setAttribute('aria-label', [link.querySelector('time').textContent, dict.stock_title, dict.stock_open].join(' – '));
     });
     if (more) refresh();
     if (!map) return;
