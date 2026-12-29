@@ -5,7 +5,7 @@ body{background:var(--paper);color:var(--ink);font:17px/1.6 'Helvetica Neue',Ari
 a,button{color:inherit;text-underline-offset:.25em}
 button{cursor:pointer;background:none;font:inherit;border:0;padding:0}
 img{display:block;width:100%;object-fit:cover}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}
+svg:where(:not(.leaflet-container *)){width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .button.fixed{display:none}.icons,.skip:not(:focus){position:absolute;width:0;height:0;overflow:hidden}
 .skip:focus{position:absolute;background:white;padding:16px;z-index:10}
 .wrap{width:min(86%,1200px);margin-inline:auto}
@@ -33,6 +33,8 @@ header .button{min-height:44px;font-size:15px;padding-inline:21px}
 .eyebrow,.down,.facts>div>div,#count,.foot{font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:650}
 .eyebrow{gap:8px;color:#527061}
 .hero .eyebrow,.dark .eyebrow{color:var(--gold)}
+.intro .eyebrow {flex-wrap:wrap}
+.draft {padding:3px 9px; border-radius:5px; background:#ffe4ab; color:var(--ink); letter-spacing:.04em}
 h1,h2,.facts strong{font:400 1em/1.05 var(--serif);margin:0;letter-spacing:-.045em;text-wrap:balance}
 h1{font-size:clamp(84px,7.85vw,126px);margin:20px 0 25px;line-height:.96;color:#fffdf5}
 h1 em{font-weight:400}
@@ -56,14 +58,14 @@ p{margin:0 0 22px;max-width:62ch}
 .facts small{display:inline;font-size:.57em;letter-spacing:0}
 .notice{background:#e8ecdf;gap:14px;padding:22px 30px;border-radius:14px;font-size:16px}
 .notice b{padding-right:22px;margin-right:8px;border-right:1px solid #bac9b4}
-.notice a{display:flex;align-items:center;gap:10px;font-weight:600;margin-left:auto}
+.notice a{display:flex;align-items:center;gap:10px;font-weight:600;margin-inline-start:auto}
 .block{padding-block:clamp(75px,8vw,120px)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
 figure{margin:0;position:relative;height:100%;min-height:370px}
 figure img{height:100%;position:absolute;border-radius:22px}
 figcaption{position:absolute;bottom:0;padding:50px 24px 18px;font-size:14px;color:white;width:100%;background:linear-gradient(transparent,#081e19ad);border-radius:0 0 22px 22px}
 dl{margin-block:30px}
-dl div,summary,#choices div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-block:16px;font-size:19px;font-weight:600}
+dl div,summary,#choices label{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-block:16px;font-size:19px;font-weight:600}
 dl div:last-child,details:last-child{border-bottom:1px solid var(--line)}
 dd{margin:0;white-space:nowrap;font:32px var(--serif)}
 small,.fine{font:14px/1.5 'Helvetica Neue',Arial,sans-serif;display:block;opacity:.87}
@@ -84,14 +86,14 @@ footer{padding-block:60px 32px}
 footer .brand{margin-bottom:48px}
 footer .actions{gap:28px;color:var(--gold);font-size:20px}
 .foot{border-top:1px solid var(--line);margin-top:58px;padding-top:22px;gap:25px;flex-wrap:wrap;letter-spacing:.075em}
-.foot span{margin-right:auto}
+.foot span{margin-inline-end:auto}
 dialog{position:fixed;border:none;border-radius:20px;background:var(--paper);color:var(--ink);width:min(92%,500px);max-height:90svh;padding:40px}
 dialog::backdrop{background:#001e19bb}
 body:has(dialog[open]){overflow:hidden}
 .close{position:absolute;right:12px;top:12px;background:var(--paper);width:40px;height:40px;border-radius:50%;font-size:30px;line-height:1}
 dialog h2{font-size:42px}
 #choices{margin-bottom:20px}
-#choices div{font-size:16px;padding:11px 0}
+#choices label{font-size:16px;padding:11px 0}
 #choices b{white-space:nowrap}
 #light{padding:0;width:fit-content}
 #light img{height:auto;max-height:77svh;object-fit:contain}
@@ -99,18 +101,20 @@ dialog h2{font-size:42px}
 @media(max-width:1060px){
 .wrap{width:90%}nav{gap:16px;font-size:14px}.brand{font-size:26px}.brand img{width:46px}.split{gap:6%}.facts svg{width:36px}.notice{font-size:15px}.notice b{padding-right:12px;margin:0}
 }
-@media(max-width:930px){
-header{height:78px;gap:16px}nav{display:none}header .buy{margin-left:auto}
+@media(max-width:1360px){
+header{height:78px;gap:16px}nav{display:none}header .buy{margin-inline-start:auto}
 nav.shown{display:flex;position:absolute;top:100%;right:0;flex-direction:column;align-items:stretch;background:var(--paper);color:var(--ink);width:min(350px,100%);border-radius:15px;padding:15px 25px;gap:0;box-shadow:0 14px 52px #071d2566}
 nav a{font-size:17px;padding:12px 0}
 #toggle{display:grid;gap:6px;align-content:center;justify-content:center;width:40px;height:44px}
 #toggle span{width:25px;height:2px;background:white}
 #toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
 #toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+}
+@media(max-width:930px){
 .facts>div{flex-direction:column;text-align:center;gap:6px}
 .notice{display:grid;grid-template-columns:24px auto;gap:5px 12px}.notice b{border:none}.notice span,.notice a{grid-column:2;margin:0}
 .split{grid-template-columns:1fr;gap:40px}
-figure{min-height:0;aspect-ratio:1.65}#saapuminen figure{order:1}
+figure{min-height:0;aspect-ratio:1.65}#saapuminen .arrival-map{order:1}
 #kysymykset h2{margin-bottom:0}
 }
 @media(max-width:620px){
@@ -155,4 +159,90 @@ h2{font-size:22pt;margin:10px 0}.eyebrow,.dark .eyebrow{color:black}
 p,dl{margin:5px 0}dl div,summary{padding:3px 0;font-size:12pt}summary:after{display:none}
 main:before{content:'Storträsk – Kalastajan pikaohje 2027';font:22pt Georgia}
 details{break-inside:avoid}
+}
+
+.language-picker {position:relative; flex:none}
+.language-picker button {display:flex; align-items:center; min-height:44px; gap:9px; font-size:15px; font-weight:550}
+.language-picker img {width:24px; height:18px; border-radius:3px; box-shadow:0 0 0 1px #163d341a}
+#language {border:1px solid #fff9; border-radius:24px; background:#10372c88; color:white; font-size:14px; padding:0 15px 0 12px}
+#language:hover,#language[aria-expanded=true] {background:var(--ink); border-color:white}
+#language::after {content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg)}
+#language[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#languages {position:absolute; inset-inline-end:0; top:calc(100% + 10px); width:192px; max-height:calc(100dvh - 100px); overflow:auto; padding:7px; color:var(--ink); background:var(--paper); border-radius:16px; box-shadow:0 14px 52px #071d2566}
+#languages button {width:100%; padding-inline:12px; border-radius:10px}
+#languages button:is(:hover,:focus-visible,[aria-current=true]) {background:#e2eadd}
+#languages button[aria-current=true]::after {content:""; margin-inline-start:auto; width:5px; height:10px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg)}
+header {gap:14px}
+nav {gap:clamp(12px,1.3vw,24px)}
+header .button,nav a {white-space:nowrap}
+:is([lang=ru],[lang=uk]) nav {gap:12px; font-size:14px}
+.intro p {margin-bottom:0}
+.intro .pay-first {max-width:480px; margin-block:18px 26px}
+.pond-events {margin-top:50px}
+.pond-events h2 {margin-top:0}
+.zone-wrap {padding-bottom:clamp(54px,7vw,100px)}
+#saannot .block {padding-bottom:0}
+#saannot .zone-grid {border-top:1px solid var(--line); padding-top:48px}
+#choices label {cursor:pointer; justify-content:start}
+#choices b {margin-inline-start:auto}
+#choices input {accent-color:var(--ink); width:18px; height:18px; flex:none}
+#permit .support {font-size:14px; margin-bottom:0}
+#permit .shop-hint {margin-bottom:16px}
+#permit strong[data-i18n] {display:block; margin-bottom:15px}
+footer .support {margin-top:32px}
+[dir=rtl] .hero:before {transform:scaleX(-1)}
+[dir=rtl] * {letter-spacing:normal}
+[dir=rtl] .close {right:auto; left:12px}
+[dir=rtl] .facts>div {text-align:start}
+@media(max-width:1360px) {.language-picker {margin-inline-start:auto}header .buy {margin-inline-start:0}}
+@media(max-width:760px) {
+  header .buy {display:none}
+  .facts strong {font-size:clamp(20px,5.6vw,27px)}
+  .facts>div {min-width:0; gap:7px}
+  .facts>div>div {letter-spacing:.025em; overflow-wrap:anywhere}
+  h1 {font-size:clamp(40px,12.7vw,74px)}
+  h2 {font-size:clamp(30px,8.5vw,39px); overflow-wrap:anywhere}
+  .button {white-space:normal; text-align:center}
+  .carousel {flex-wrap:nowrap}
+  .base {gap:8px}
+  .intro .pay-first {font-size:16px}
+  .notice {overflow-wrap:anywhere}
+}
+@media(max-width:425px) {#language span {display:none}}
+@media(max-width:370px) {header {gap:6px}.brand img {width:30px}.brand {font-size:20px}}
+
+.ref {margin-block:-6px 20px; font-size:17px; font-weight:600; color:var(--gold)}
+.source-rules,.print {display:block; width:fit-content; font-size:15px; margin-block:10px}
+#read-all {padding-block:12px}
+#maaraykset {margin-top:42px; scroll-margin-top:16px}
+#maaraykset summary {color:var(--gold); font-size:22px}
+.rules-list {margin:0 auto 34px; padding:0; max-width:860px; list-style:none}
+.rules-list li {display:flex; gap:20px; padding-block:22px; border-top:1px solid var(--line); break-inside:avoid}
+.rules-list p {max-width:unset; margin:0}
+.rule-num {min-width:40px; font-weight:700; color:var(--gold)}
+.state-fee {margin-top:16px; padding:16px 20px; border-inline-start:3px solid var(--gold); background:#ffffff0b}
+.state-fee strong {display:block; margin-bottom:6px}
+.arrival-map {min-width:0}
+#trail-map {height:clamp(420px,46vw,560px); border-radius:20px; isolation:isolate; z-index:0; direction:ltr; background:#e4e9dc}
+#trail-map .route-point {display:grid; place-items:center; background:#174438; color:white; border:2px solid white; box-shadow:0 1px 5px #0005; border-radius:50%; font:bold 15px/1 Arial}
+#trail-map .parking {background:#205cab; border-radius:7px}
+#trail-map .leaflet-tooltip {color:var(--ink); font:bold 13px/1.3 Arial; border:0; border-radius:6px; padding:6px 9px}
+.route-label {display:flex; align-items:center; gap:16px; font-size:14px; margin-top:14px; line-height:1.45}
+.route-label span {flex:1}
+#fit-route {max-width:38%; font-weight:bold; text-decoration:underline}
+.parking-actions {margin-block:-8px 26px}
+#parking-hint {display:block; margin-top:7px; line-height:1.45}
+.trail-link {border:1px solid currentColor}
+.trail-link:hover {background:#e2eadd}
+@media(max-width:620px){
+  #trail-map {height:410px}
+  .rules-list li {gap:10px}
+  .rule-num {min-width:32px}
+  .rules-list li > :last-child {min-width:0; overflow-wrap:anywhere}
+  #maaraykset summary {font-size:18px}
+}
+@media print {
+ .arrival-map,.parking-actions {display:none}
+ #maaraykset summary,.rule-num,.ref {color:black}
+ .rules-list li {padding-block:8px}
 }

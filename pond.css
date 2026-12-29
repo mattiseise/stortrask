@@ -1,0 +1,50 @@
+.pay-first {
+  display:block; max-width:56ch; margin-block:20px; padding:6px 14px;
+  border-inline-start:4px solid var(--gold,#ffcb79); font-size:clamp(17px,1.6vw,21px); line-height:1.45;
+}
+.hero .pay-first {color:white; text-wrap:balance; text-shadow:0 1px 5px #000b}
+.support {margin-block:18px; max-width:68ch; font-size:0.94em; line-height:1.55}
+.support a,.footer-bottom a,.pond-events a {display:inline; color:inherit; text-decoration:underline; text-underline-offset:3px}
+.zone-grid,.event-grid {display:grid; grid-template-columns:0.85fr 1.15fr; align-items:center; gap:clamp(26px,6vw,90px)}
+.zone-grid {margin-top:48px}
+.zone-grid h3 {font:600 clamp(26px,3vw,34px)/1.15 var(--font-display,var(--serif)); margin:0 0 16px}
+.zone-grid p {margin-bottom:14px}
+.zone-key {display:flex; align-items:center; gap:12px; margin-top:14px; font-size:.94em}
+.zone-key:before {content:""; width:24px; height:16px; flex:none; border:2px dashed #c6202b; background:#ff43485c; border-radius:4px}
+.dark .zone-key:before {border-color:#ff817f}
+.fire-pin {background:#803309; border:2px solid white; box-shadow:0 1px 4px #0005; border-radius:50%; display:grid; place-items:center}
+.fire-pin svg,.fire-key svg {fill:white; stroke:none; width:19px; height:19px}
+.fire-key svg {background:#803309; border:2px solid white; border-radius:50%; width:26px; height:26px; flex:none}
+.fire-key:before {display:none}
+#zone-map {height:clamp(355px,35vw,460px); width:100%; min-width:0; border-radius:16px; isolation:isolate; z-index:0; color:#20332f; direction:ltr}
+#zone-map .leaflet-overlay-pane svg {stroke:none; fill:none}
+#zone-map .leaflet-tooltip {max-width:210px; white-space:normal; text-align:center}
+.pond-events {--tone:var(--forest,var(--ink)); background:var(--bg-raise,#e9eee4)}
+.event-grid {align-items:start}
+.event-grid > :first-child {container-type:inline-size}
+.event-filter {display:flex; flex-wrap:wrap; gap:7px; margin-block:24px}
+.event-filter button,#show-events {font:inherit; font-size:15px; font-weight:600; color:var(--tone); border:1px solid currentColor; padding:9px 16px; border-radius:28px; background:transparent; cursor:pointer}
+.event-filter button[aria-pressed=true],.event-filter button:hover,#show-events:hover {background:var(--tone); color:white; border-color:var(--tone)}
+#timeline {margin:0; padding:0; list-style:none}
+#timeline li {position:relative; border-inline-start:2px solid var(--line); padding:0 0 25px 0; padding-inline-start:28px; margin-inline-start:7px}
+#timeline li:before {content:""; position:absolute; inset-inline-start:-8px; top:5px; background:var(--tone); width:14px; height:14px; border-radius:50%}
+#timeline li[data-kind=events]:before {background:#c3771f}
+#timeline li[data-kind=monitoring]:before {background:#286d91}
+#timeline time {font-variant-numeric:tabular-nums; font-size:15px}
+#timeline strong {display:block; font-family:var(--font-display,var(--serif)); font-size:23px; line-height:1.25; margin-top:4px; hyphens:auto; overflow-wrap:anywhere}
+#timeline b {display:inline-block; font:700 12px/1.5 system-ui; background:#ffe5b4; color:#703600; letter-spacing:.04em; padding:2px 9px; border-radius:5px; margin-inline-start:12px}
+#show-events {margin-inline-start:32px}
+@media(max-width:800px) {
+  .zone-grid,.event-grid {grid-template-columns:minmax(0,1fr)}
+  .zone-grid {margin-top:32px}
+  .event-filter button {padding:8px 12px}
+}
+@container (max-width:435px) {
+  .event-filter {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .event-filter button {min-height:44px; padding:7px; line-height:1.2; overflow-wrap:anywhere}
+}
+@media print {.pond-events,#zone-map {display:none}}
+.event-filter[hidden] {display:none}
+.shop-hint {margin:14px 0; padding:12px 14px; background:var(--bg,#e6ebdf); border-radius:10px; font-size:15px; line-height:1.45}
+#shop-row {display:block; font-size:16px}
+.modal .btn + strong {display:block; margin-top:16px}
