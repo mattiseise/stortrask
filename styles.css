@@ -15,41 +15,8 @@
     --font-mono: 'IBM Plex Mono', 'Noto Sans', 'Noto Sans Arabic', monospace;
     --radius: 14px;
   }
-  /* VÄLIAIKAINEN teemaesikatselu — kun paletti on valittu, siirrä valitut arvot
-     :root-blokkiin ja poista nämä + teemavaihdin navista + teema-skripti (ks. README) */
-  :root[data-theme="sammal"] {
-    --bg: #f4f3ee; --bg-raise: #fbfaf7; --ink: #1f2a24; --ink-soft: #51604f;
-    --forest: #2d4a3e; --forest-deep: #21382f; --sage: #7a9b76;
-    --accent: #c5552d; --line: #ddd9cc;
-  }
-  :root[data-theme="iltahamara"] {
-    --bg: #1a2420; --bg-raise: #212d28; --ink: #e8e6dc; --ink-soft: #a8b3a3;
-    --forest: #3e5c50; --forest-deep: #131b17; --sage: #8fa888;
-    --accent: #e07a3f; --line: #34423b;
-    color-scheme: dark;
-  }
-  /* tummassa teemassa --bg on tumma, joten forest-deep-pinnoilla olevat
-     var(--bg)-tekstit tarvitsevat vaalean värin */
-  [data-theme="iltahamara"] .notice-tag,
-  [data-theme="iltahamara"] .step-marker { color: var(--ink); }
-  /* Iltahämärä: forest-deep-väriset otsikot ja napit vaaleiksi (muuten musta mustalla) */
-  [data-theme="iltahamara"] .wordmark,
-  [data-theme="iltahamara"] .nav-links a:hover,
-  [data-theme="iltahamara"] .lang-btn,
-  [data-theme="iltahamara"] .section-title,
-  [data-theme="iltahamara"] .specie b,
-  [data-theme="iltahamara"] .price-card h3,
-  [data-theme="iltahamara"] .info-card:not(.warn) h3,
-  [data-theme="iltahamara"] .rule b,
-  [data-theme="iltahamara"] .valvojat h2,
-  [data-theme="iltahamara"] .btn.ghost,
-  [data-theme="iltahamara"] .btn.light { color: var(--ink); }
-  [data-theme="iltahamara"] .price-card.featured h3 { color: #fdfcf8; }
-  [data-theme="iltahamara"] section a:not(.btn) { color: var(--sage); }
-  [data-theme="iltahamara"] .btn.ghost { box-shadow: inset 0 0 0 1.5px var(--sage); }
-  [data-theme="iltahamara"] .btn.ghost:hover { background: color-mix(in oklab, var(--sage) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--sage); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -77,7 +44,7 @@
     display: flex; align-items: center; gap: 10px;
   }
   .wordmark .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 3px color-mix(in oklab, var(--sage) 30%, transparent); }
-  .nav-links { display: flex; gap: 22px; margin-inline-start: auto; }
+  .nav-links { display: flex; gap: 14px; margin-inline-start: auto; }
   .nav-links a { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: 15px; }
   .nav-links a:hover { color: var(--forest-deep); }
   .lang-menu { position: relative; }
@@ -103,9 +70,6 @@
   }
   .lang-list li:hover { background: color-mix(in oklab, var(--sage) 14%, transparent); }
   .lang-list li[aria-selected="true"] { background: color-mix(in oklab, var(--sage) 24%, transparent); }
-  /* VÄLIAIKAINEN: teemavaihtimen värisilmukka */
-  .swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--sw, var(--sage)); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); }
-  @media (max-width: 480px) { #theme-btn-label { display: none; } }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--accent); color: var(--accent-ink);
@@ -130,6 +94,10 @@
   }
   .hero-content { position: relative; z-index: 2; width: 100%; padding: 64px 0 56px; pointer-events: none; }
   .hero-content a, .hero-content .chip { pointer-events: auto; }
+  .draft {
+    display: inline-block; padding: 3px 9px; margin-inline-end: 8px; border-radius: 5px;
+    background: #ffe4ab; color: #16384f; font: 700 12px/1.5 var(--font-body); letter-spacing: .04em;
+  }
   .hero-kicker {
     font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
     color: #e9ede5; margin-bottom: 14px;
@@ -155,7 +123,7 @@
 
   /* ---------- Notice ---------- */
   .notice { background: var(--forest-deep); color: #edf0e9; }
-  .notice-inner { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; flex-wrap: wrap; }
+  .notice-inner { display: flex; align-items: baseline; gap: 16px; padding-block: 16px; flex-wrap: wrap; }
   .notice-tag {
     font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--bg); background: color-mix(in oklab, #ffffff 14%, transparent);
@@ -176,7 +144,7 @@
 
   /* Lampi */
   .lampi-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
-  .species { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .species { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
   .specie {
     background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 18px 20px; display: flex; flex-direction: column; gap: 2px;
@@ -254,6 +222,10 @@
   }
   .map-steps b { color: #fdfcf8; }
   .map-steps p { font-size: 15px; color: #b8c3b4; }
+  .parking-actions { margin-block: 14px 5px; }
+  .parking-link { color: #102535; background: #ffba62; min-height: 48px; text-align: center; line-height: 1.25; }
+  .parking-link svg { flex: none; }
+  #parking-hint { display: block; margin-top: 7px; color: #d6e0e5; font-size: 14px; line-height: 1.4; }
   .map-figure {
     background: color-mix(in oklab, #ffffff 5%, transparent);
     border: 1px solid color-mix(in oklab, #ffffff 14%, transparent);
@@ -314,7 +286,6 @@
   padding: 26px 26px 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
 }
 .modal h3 { font-size: 22px; color: var(--forest-deep); }
-[data-theme="iltahamara"] .modal h3 { color: var(--ink); }
 .m-sub { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-top: 4px; }
 [dir="rtl"] .m-sub { letter-spacing: 0; }
 .m-close {
@@ -335,7 +306,6 @@
 .m-opt-name { font-weight: 700; font-size: 15px; }
 .m-opt-desc { font-size: 13px; color: var(--ink-soft); }
 .m-opt-price { margin-inline-start: auto; font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--forest-deep); white-space: nowrap; }
-[data-theme="iltahamara"] .m-opt-price { color: var(--ink); }
 .m-summary {
   display: flex; justify-content: space-between; align-items: baseline;
   margin-top: 18px; padding: 13px 16px;
@@ -373,7 +343,7 @@ body.menu-open .burger i:nth-child(1) { transform: translateY(7px) rotate(45deg)
 body.menu-open .burger i:nth-child(2) { opacity: 0; }
 body.menu-open .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-.drawer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.drawer { position: fixed; inset: 0; z-index: 90; pointer-events: none; visibility: hidden; transition: visibility 0s .28s; }
 .drawer-scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--forest-deep) 45%, transparent); opacity: 0; transition: opacity 0.25s ease; }
 .drawer nav {
   position: absolute; top: 0; inset-inline-end: 0; height: 100%; width: min(82vw, 340px);
@@ -387,9 +357,8 @@ body.menu-open .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45de
   color: var(--ink); padding: 12px 0; border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
 }
 .drawer a:hover { color: var(--forest-deep); }
-[data-theme="iltahamara"] .drawer a:hover { color: var(--sage); }
 .drawer .btn { margin-top: 20px; border-bottom: none; font-family: var(--font-body); font-size: 15px; justify-content: center; color: var(--accent-ink); }
-body.menu-open .drawer { pointer-events: auto; }
+body.menu-open .drawer { pointer-events: auto; visibility: visible; transition-delay: 0s; }
 body.menu-open .drawer .drawer-scrim { opacity: 1; }
 body.menu-open .drawer nav { transform: translateX(0); }
 body.menu-open { overflow: hidden; }
@@ -425,7 +394,7 @@ html, body { overflow-x: clip; }
   .wordmark .dot { width: 10px; height: 10px; }
   .lang-btn { padding: 6px 10px; font-size: 13px; gap: 6px; }
   #lang-btn-label { display: none; }      /* pelkkä lippu riittää */
-  #theme-btn .caret, #lang-btn .caret { display: none; }
+  #lang-btn .caret { display: none; }
   .nav-inner > .btn.nav-buy { display: none; }   /* osta-palkki + drawer kattavat CTA:n */
   section { padding: 56px 0; }
   .hero { min-height: 68vh; }
@@ -444,3 +413,21 @@ html, body { overflow-x: clip; }
   .rules-list .rule-num { min-width: 30px; }
   .rules-head { padding: 56px 0 0; }
 }
+.nav-links a {white-space:nowrap}
+@media (max-width:1120px) {
+  .nav-links {display:none}
+  .lang-menu {margin-inline-start:auto}
+  .burger {display:grid}
+}
+:is(html[lang=ru],html[lang=uk],html[lang=et]) .nav-links {display:none}
+:is(html[lang=ru],html[lang=uk],html[lang=et]) .lang-menu {margin-inline-start:auto}
+:is(html[lang=ru],html[lang=uk],html[lang=et]) .burger {display:grid}
+.footer-bottom {color:#cedbe3}
+
+.rule-period {display:flex; flex-wrap:wrap; gap:4px 18px; margin-block:12px 24px; color:var(--forest-deep)}
+.rule-period bdi {white-space:nowrap}
+.state-fee {margin-top:14px; padding:14px 18px; background:var(--bg); border-inline-start:3px solid var(--sage); font-size:15px}
+.state-fee strong {display:block; margin-bottom:5px}
+.fee-tip {margin-top:24px; color:var(--ink-soft); font-size:15px}
+.rules-list li > :last-child {min-width:0; overflow-wrap:anywhere}
+.rules-head h1 {overflow-wrap:anywhere}

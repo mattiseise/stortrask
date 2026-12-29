@@ -6,8 +6,8 @@ Monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivusto Storträskin kirjolohilammel
 
 - `index.html` — etusivu
 - `saannot.html` — täydet kalastusmääräykset (10 §) kaikilla kielillä
-- `styles.css` — kaikki tyylit (jaettu molemmille sivuille)
-- `site.js` — kielivalikko, lupamodaali ja (väliaikainen) teemavaihdin
+- `styles.css` ja `pond.css` — tyylit (jaettu molemmille sivuille)
+- `site.js` — kielivalikko, lupamodaali ja reittikartta
 - `i18n.js` — etusivun tekstit 7 kielellä (`data-i18n`-avaimet)
 - `rules-i18n.js` — sääntösivun tekstit 7 kielellä
 - `photos/` — optimoidut valokuvat (EXIF/GPS poistettu)
@@ -17,17 +17,19 @@ Monikielinen (fi/en/sv/et/ru/uk/ar) esittelysivusto Storträskin kirjolohilammel
 
 ## Mobiilinavigaatio
 
-Alle 900 px: hampurilaisvalikko avaa oikealta liukuvan valikon (drawer). Skrollatessa esiin tulee alareunaan kiinnittyvä "Osta lupa" -palkki, joka piiloutuu sivun lopussa ja valikon ollessa auki. Alle 600 px navin Osta lupa -nappi piilotetaan (palkki ja drawer kattavat sen).
+Enintään 1120 px ja pitkien valikkotekstien kielillä myös leveämmällä näytöllä: hampurilaisvalikko avaa oikealta liukuvan valikon (drawer). Skrollatessa esiin tulee alareunaan kiinnittyvä "Osta lupa" -palkki, joka piiloutuu sivun lopussa ja valikon ollessa auki. Alle 600 px navin Osta lupa -nappi piilotetaan (palkki ja drawer kattavat sen).
 
 ## Lupaostoprosessi
 
-"Osta lupa" -napit avaavat modaalin (lupatyypin valinta + hinta), josta ohjataan Kalakortti.com-palveluun maksamaan — kieliversion mukaisella linkillä (fi/sv/en). Ilman JavaScriptiä napit vievät suoraan Kalakorttiin.
+"Osta lupa" -napit avaavat modaalin (lupatyypin valinta + hinta), jossa näytetään kaupassa uudelleen valittava tuoterivi ja ohjataan Kalakortti.com-palveluun maksamaan — kieliversion mukaisella linkillä (fi/sv/en). Ilman JavaScriptiä napit vievät suoraan Kalakorttiin.
 
 ## Hero-kuvan lisenssi
 
 Ilmakuva: Simo Räsänen (Ximonic), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stortr%C3%A4sk_from_the_north_in_Sipoonkorpi,_Helsinki,_Finland,_2021_May.jpg), CC BY-SA 4.0. Kuvaajamerkintä näkyy hero-kuvan kulmassa kaikilla kielillä — älä poista sitä. Muut valokuvat: Matti Seise.
 
 ## Kartta
+
+Etelärannan ohjeellinen rajaus ja tapahtumien suodatus ovat tiedostossa `pond.js`. Aikajana on etusivun HTML:ssä. Istutuspäivät on luettu [valokuvien](https://stortrask.com/kuvat.html) päiväyksistä.
 
 Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/`):
 
@@ -54,15 +56,10 @@ Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/
 
 ## TODO ennen lopullista julkaisua
 
-- [ ] **Valitse väriteema.** Sivulla on väliaikainen teemavaihdin (Usva/Sammal/Iltahämärä) asiakkaan esikatseluun. Kun valinta on tehty:
-  1. Jos valinta ≠ Usva: kopioi valitun teeman muuttujat `styles.css`:n `:root`-blokkiin
-  2. Poista `VÄLIAIKAINEN`-kommenteilla merkityt kohdat: teemablokit styles.css:stä, teemavaihdin molempien sivujen navista ja teemalohko site.js:n lopusta
-  3. Iltahämärä-teeman tummat kontrastikorjaukset (`[data-theme="iltahamara"]` -säännöt) voi poistaa, jos teemaksi ei tule Iltahämärä
 - [ ] Jos otat oman domainin (esim. stortrask.com): Netlify → Domain settings, ja varmista että vanhan sivun PDF (`kalastusmaaraykset_2025.pdf`) sekä `ilmoitustaulu.html` ja `toimintaammetukeneet.html` joko siirretään tähän repoon tai pidetään toimivina — sivut linkittävät niihin absoluuttisesti stortrask.comiin
-- [ ] Sääntösivun PDF-nappi osoittaa vanhaan `kalastusmaaraykset_2025.pdf`-tiedostoon; päivitä kun 2026-PDF on saatavilla
 
 ## Huomioita
 
-- Säännöt (saannot.html) perustuvat viralliseen PDF:ään (voimassa 1.1.2026–31.12.2026). Käännökset en/sv/et/ru/uk/ar on lokalisoitu tästä tekstistä — tarkistuta tarvittaessa.
+- Vuoden 2027 määräykset, päätös LOU/7029/2026. [Yhdistyksen PDF:n](https://stortrask.com/kalastusmaaraykset_2025.pdf) tiedostonimi ei kerro voimassaolovuotta. Tarkista aina 10 §. Seitsemännen pykälän ikäraja on vanhentunut, joten valtion maksuohje on erotettu omaksi kohdakseen [Metsähallituksen ohjeen](https://www.eraluvat.fi/kalastus/kalastonhoitomaksu) mukaisesti.
 - Fontit ladataan Google Fontsista (handoff-spesifikaation mukaisesti). Jos GDPR-tulkinta huolettaa, fontit voi self-hostata esim. fontsource-paketeista.
-- Kieli- ja teemavalinta tallentuvat `localStorage`en (`stortrask-lang`, `stortrask-theme`).
+- Kielivalinta tallentuu `localStorage`en (`stortrask-lang`).

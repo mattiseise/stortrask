@@ -1,4 +1,4 @@
-// Storträsk — sivuston yhteinen JS: kielivalikko, lupamodaali ja (väliaikainen) teemavaihdin
+// Storträsk — sivuston yhteinen JS: kielivalikko, lupamodaali ja kartat
 (function () {
   'use strict';
 
@@ -40,10 +40,18 @@
       var v = dict[el.getAttribute('data-i18n-aria')];
       if (v) el.setAttribute('aria-label', v);
     });
+    document.querySelectorAll('[data-alt]').forEach(function (el) {
+      el.alt = dict[el.dataset.alt];
+    });
+    document.querySelectorAll('[data-fee-link]').forEach(function (el) {
+      el.href = dict.fee_url;
+    });
     // Alasivun otsikko
     if (document.body.getAttribute('data-page') === 'saannot' && dict.rules_page_title) {
       document.title = dict.rules_page_title;
     }
+    if (window.updatePond) window.updatePond(dict, lang);
+    window.showPermitRow();
     // Karttamerkkien tekstit seuraavat kieltä
     if (window.stortraskUpdateMapLang) window.stortraskUpdateMapLang(dict);
     // Modaalin maksulinkki seuraa kieltä
@@ -138,12 +146,22 @@
   /* ---------- Mobiilin kiinteä osta-palkki ---------- */
   var mobileCta = document.getElementById('mobile-cta');
   if (mobileCta) {
+    var keepClear = Array.from(document.querySelectorAll('.event-grid, .parking-actions, #trail-map, #zone-map'));
     var ctaScroll = function () {
       var past = window.scrollY > window.innerHeight * 0.7;
       var nearEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 300;
-      mobileCta.classList.toggle('show', past && !nearEnd);
+      var overlaps = mobileCta.offsetHeight && keepClear.some(function (el) {
+        var rect = el.getBoundingClientRect();
+        return rect.bottom > window.innerHeight - mobileCta.offsetHeight && rect.top < window.innerHeight;
+      });
+      mobileCta.classList.toggle('show', past && !nearEnd && !overlaps);
     };
     window.addEventListener('scroll', ctaScroll, { passive: true });
+    window.addEventListener('resize', ctaScroll);
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(ctaScroll);
+      keepClear.forEach(function (el) { observer.observe(el); });
+    }
     ctaScroll();
   }
 
@@ -200,6 +218,11 @@
     trailMap.fitBounds(bounds, { padding: [26, 26] });
 
     window.stortraskUpdateMapLang = function (dict) {
+      ['in', 'out'].forEach(function (name) {
+        var control = mapEl.querySelector('.leaflet-control-zoom-' + name);
+        control.title = dict['zoom_' + name];
+        control.setAttribute('aria-label', control.title);
+      });
       var opts = { direction: 'right', offset: [14, 0] };
       parkingMarker.unbindTooltip().bindTooltip(dict.map_parking || 'Pysäköinti', opts);
       fireN.unbindTooltip().bindTooltip(dict.map_fire_n || 'Tulipaikka ja keittokatos', opts);
@@ -212,58 +235,4 @@
   var lang = 'fi';
   try { lang = localStorage.getItem('stortrask-lang') || 'fi'; } catch (e) {}
   setLang(lang);
-})();
-
-/* ---------- VÄLIAIKAINEN teemavaihdin — poista tämä lohko tuotannosta (ks. README) ---------- */
-(function () {
-  'use strict';
-  var THEMES = {
-    usva:       { label: 'Usva',       swatch: '#4a7fa5', themeColor: '#16384f' },
-    sammal:     { label: 'Sammal',     swatch: '#7a9b76', themeColor: '#21382f' },
-    iltahamara: { label: 'Iltahämärä', swatch: '#1a2420', themeColor: '#131b17' }
-  };
-  var btn = document.getElementById('theme-btn');
-  var list = document.getElementById('theme-list');
-  if (!btn || !list) return;
-  var btnSwatch = document.getElementById('theme-btn-swatch');
-  var btnLabel = document.getElementById('theme-btn-label');
-  var metaColor = document.getElementById('meta-theme-color');
-
-  function setTheme(name) {
-    if (!THEMES[name]) name = 'usva';
-    if (name === 'usva') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', name);
-    }
-    btnSwatch.style.setProperty('--sw', THEMES[name].swatch);
-    btnLabel.textContent = THEMES[name].label;
-    if (metaColor) metaColor.setAttribute('content', THEMES[name].themeColor);
-    list.querySelectorAll('li').forEach(function (li) {
-      li.setAttribute('aria-selected', li.getAttribute('data-theme-name') === name ? 'true' : 'false');
-    });
-    try { localStorage.setItem('stortrask-theme', name); } catch (e) {}
-  }
-
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var open = list.hasAttribute('hidden');
-    if (open) { list.removeAttribute('hidden'); } else { list.setAttribute('hidden', ''); }
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  list.querySelectorAll('li').forEach(function (li) {
-    li.addEventListener('click', function () {
-      setTheme(li.getAttribute('data-theme-name'));
-      list.setAttribute('hidden', '');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-  document.addEventListener('click', function () {
-    list.setAttribute('hidden', '');
-    btn.setAttribute('aria-expanded', 'false');
-  });
-
-  var theme = 'usva';
-  try { theme = localStorage.getItem('stortrask-theme') || 'usva'; } catch (e) {}
-  setTheme(theme);
 })();
