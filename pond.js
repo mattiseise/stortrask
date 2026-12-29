@@ -60,7 +60,10 @@
 
   // Each stocking entry links directly to the photograph even without JavaScript.
   const viewer = document.getElementById('stock-view');
+  const timeline = document.getElementById('timeline');
   const shots = Array.from(document.querySelectorAll('#timeline .stock-photo'));
+  let dateFormat;
+  let connectShot = () => {};
   const gallery = document.getElementById('open-stock');
   if (viewer && viewer.showModal && shots.length) {
     const photo = viewer.querySelector('.stock-full');
@@ -76,18 +79,19 @@
       date.textContent = time.textContent;
       counter.textContent = (index + 1) + ' / ' + shots.length;
     }
-    function connect(link, start) {
+    function connect(link) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.setAttribute('aria-controls', viewer.id);
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
-        display(start);
+        display(link === gallery ? 0 : shots.indexOf(link));
         viewer.showModal();
       });
     }
     shots.forEach(connect);
-    if (gallery) connect(gallery, 0);
+    if (gallery) connect(gallery);
+    connectShot = connect;
     viewer.querySelector('.stock-close').onclick = () => viewer.close();
     viewer.querySelector('.stock-prev').onclick = () => display(index - 1);
     viewer.querySelector('.stock-next').onclick = () => display(index + 1);
@@ -117,16 +121,51 @@
     }, {passive:true});
   }
 
-  window.updatePond = function (dict, lang) {
-    labels = dict;
-    const dates = new Intl.DateTimeFormat(lang, {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+  function localizeTimeline() {
     document.querySelectorAll('#timeline time').forEach(t => {
-      t.textContent = dates.format(new Date(t.dateTime));
+      t.textContent = dateFormat.format(new Date(t.dateTime));
     });
     shots.forEach(link => {
-      link.setAttribute('aria-label', [link.querySelector('time').textContent, dict.stock_title, dict.stock_open].join(' – '));
+      link.querySelector('strong').textContent = labels.stock_title;
+      link.setAttribute('aria-label', [link.querySelector('time').textContent, labels.stock_title, labels.stock_open].join(' – '));
     });
     if (more) refresh();
+  }
+
+  // Both designs read the same additional dates. The original rows stay usable offline.
+  async function loadStock() {
+    const url = 'https://stortrask.netlify.app/.netlify/functions/istutukset';
+    const response = await fetch(url,{credentials:'omit'});
+    if (!response.ok) return;
+    const dates = await response.json();
+    if (!Array.isArray(dates) || !dates.length) return;
+    if (viewer.open) await new Promise(resolve=>viewer.addEventListener('close',resolve,{once:true}));
+    const known = new Set(shots.map(link=>link.querySelector('time').dateTime));
+    for (const date of dates) {
+      if (typeof date !== 'string' || !/^20\d\d-\d\d-\d\d$/.test(date) || isNaN(Date.parse(date)) || known.has(date)) continue;
+      const link = shots[0].cloneNode(true);
+      link.querySelector('time').dateTime = date;
+      link.href = url+'?date='+date;
+      link.querySelector('img').src = link.href;
+      const row = document.createElement('li');
+      row.dataset.kind='stock';
+      row.append(link);
+      const next = Array.from(timeline.children).find(li=>li.querySelector('time').dateTime < date);
+      timeline.insertBefore(row,next||null);
+      known.add(date);
+      connectShot(link);
+    }
+    shots.splice(0,shots.length,...timeline.querySelectorAll('.stock-photo'));
+    if (labels) localizeTimeline();
+  }
+  if (timeline && shots.length && window.fetch) loadStock().catch(() => {
+    // A temporary outage must not remove the static timeline or interrupt the maps.
+  });
+
+  window.updatePond = function (dict, lang) {
+    labels = dict;
+    dateFormat = new Intl.DateTimeFormat(lang, {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+    localizeTimeline();
     if (!map) return;
     marker.getElement().setAttribute('aria-label', dict.fire);
     marker.unbindTooltip().bindTooltip(dict.fire, {direction:'top', offset:[0,-12]});
