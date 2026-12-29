@@ -59,10 +59,10 @@ Saapuminen-osion kartta on oma Leaflet-toteutus (self-hostattu, `vendor/leaflet/
   2. Poista `VÄLIAIKAINEN`-kommenteilla merkityt kohdat: teemablokit styles.css:stä, teemavaihdin molempien sivujen navista ja teemalohko site.js:n lopusta
   3. Iltahämärä-teeman tummat kontrastikorjaukset (`[data-theme="iltahamara"]` -säännöt) voi poistaa, jos teemaksi ei tule Iltahämärä
 - [ ] Jos otat oman domainin (esim. stortrask.com): Netlify → Domain settings, ja varmista että vanhan sivun PDF (`kalastusmaaraykset_2025.pdf`) sekä `ilmoitustaulu.html` ja `toimintaammetukeneet.html` joko siirretään tähän repoon tai pidetään toimivina — sivut linkittävät niihin absoluuttisesti stortrask.comiin
-- [ ] Sääntösivun PDF-nappi osoittaa vanhaan `kalastusmaaraykset_2025.pdf`-tiedostoon; päivitä kun 2026-PDF on saatavilla
+- Tiedoston kalastusmaaraykset_2025.pdf sisältö koskee vuotta 2027 (LOU/7029/2026). Kohdan 7 maksuohje on täsmennetty Metsähallituksen mukaan.
 
 ## Huomioita
 
-- Säännöt (saannot.html) perustuvat viralliseen PDF:ään (voimassa 1.1.2026–31.12.2026). Käännökset en/sv/et/ru/uk/ar on lokalisoitu tästä tekstistä — tarkistuta tarvittaessa.
+- Säännöt (saannot.html) perustuvat viralliseen PDF:ään (voimassa 1.1.2027–31.12.2027). Käännökset en/sv/et/ru/uk/ar on lokalisoitu tästä tekstistä — tarkistuta tarvittaessa.
 - Fontit ladataan Google Fontsista (handoff-spesifikaation mukaisesti). Jos GDPR-tulkinta huolettaa, fontit voi self-hostata esim. fontsource-paketeista.
 - Kieli- ja teemavalinta tallentuvat `localStorage`en (`stortrask-lang`, `stortrask-theme`).
