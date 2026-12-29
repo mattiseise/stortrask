@@ -32,11 +32,15 @@ $('login').onsubmit=action($('login').querySelector('button'),async()=>{
   $('code').value='';
   $('sign').hidden=true;
   $('panel').hidden=false;
+  $('logout').hidden=false;
   $('rights').hidden=!account.admin;
   $('date').max=today();
   render();
 });
 $('logout').onclick=()=>location.reload();
+window.addEventListener('pageshow',event=>{
+  if (event.persisted && token) location.reload();
+});
 function check() {
   const date=$('date').value;
   const duplicate=account && [...account.initial,...account.dates].includes(date);
