@@ -431,3 +431,7 @@ html, body { overflow-x: clip; }
 .fee-tip {margin-top:24px; color:var(--ink-soft); font-size:15px}
 .rules-list li > :last-child {min-width:0; overflow-wrap:anywhere}
 .rules-head h1 {overflow-wrap:anywhere}
+
+/* AI modification badge */
+.foot-ai-badge { display:inline-flex; align-items:center; vertical-align:middle; margin-inline-start:6px; }
+.foot-ai-badge img { display:block; width:72px; height:24px; opacity:.92; }
