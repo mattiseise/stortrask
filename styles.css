@@ -435,3 +435,7 @@ html, body { overflow-x: clip; }
 /* AI modification badge */
 .foot-ai-badge { display:inline-flex; align-items:center; vertical-align:middle; margin-inline-start:6px; }
 .foot-ai-badge img { display:block; width:72px; height:24px; opacity:.92; }
+
+/* Hallituksen tarkistusluonnos */
+.rules-review-notice { font-weight: 650; border-inline-start: 4px solid currentColor; padding-inline-start: .9rem; margin-block: 1.15rem; }
+.rules-list p, .rules-list .state-fee span[data-i18n="fee_detail"] { white-space: pre-line; }
