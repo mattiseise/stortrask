@@ -250,3 +250,7 @@ footer .support {margin-top:32px}
 /* AI modification badge */
 .foot .foot-ai-badge { display:flex; align-items:center; margin-inline-end:0; }
 .foot-ai-badge img { display:block; width:72px; height:24px; opacity:.92; }
+
+/* Hallituksen tarkistusluonnos */
+.rules-review-notice { font-weight: 650; border-inline-start: 4px solid currentColor; padding-inline-start: .9rem; margin-block: 1.15rem; }
+.rules-list p, .rules-list .state-fee span[data-i18n="fee_detail"] { white-space: pre-line; }

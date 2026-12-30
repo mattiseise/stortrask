@@ -896,3 +896,46 @@ window.STORTRASK_I18N = {
     "r4p": "إذا كانت الرسوم تنطبق عليك فادفعها قبل شراء التصريح وأبرز الإيصال. أبرز هويتك عند الطلب."
   }
 };
+
+// Hallituksen suomenkielinen tarkistusluonnos 30.12.2026. Muut käännökset tarkistetaan erikseen.
+(function () {
+  const review = {
+  "fi": "Hallituksen tarkistusluonnos 30.12.2026 – ei vielä hyväksytty julkaistavaksi.",
+  "en": "Board review draft, 30 December 2026. The Finnish rules have been updated; this translation is the earlier draft and is awaiting review. Not approved for publication.",
+  "sv": "Styrelsens granskningsutkast 30.12.2026. Den finska regeltexten har uppdaterats; denna översättning är ett tidigare utkast som ännu granskas. Inte godkänd för publicering.",
+  "et": "Juhatuse läbivaatamise eelnõu 30.12.2026. Soomekeelseid eeskirju on uuendatud; see tõlge on varasem eelnõu ja ootab läbivaatamist. Avaldamiseks kinnitamata.",
+  "ru": "Проект для проверки правлением от 30.12.2026. Финский текст правил обновлён; этот перевод является предыдущей версией и находится на проверке. Публикация не утверждена.",
+  "uk": "Проєкт для розгляду правлінням від 30.12.2026. Фінський текст правил оновлено; цей переклад є попередньою версією та очікує перевірки. Не затверджено до публікації.",
+  "ar": "مسودة لمراجعة مجلس الإدارة بتاريخ 30.12.2026. تم تحديث القواعد باللغة الفنلندية؛ هذه الترجمة مسودة سابقة قيد المراجعة. لم تُعتمد للنشر."
+};
+  for (const [lang, text] of Object.entries(review)) {
+    window.STORTRASK_I18N[lang].rules_review_notice = text;
+  }
+  const headlines = {
+  "fi": "Vuoden 2027 kalastusmääräykset – hallituksen tarkistusluonnos.",
+  "en": "2027 fishing rules – board review draft.",
+  "sv": "Fiskeregler 2027 – styrelsens granskningsutkast.",
+  "et": "2027. aasta kalapüügieeskirjad – juhatuse läbivaatamise eelnõu.",
+  "ru": "Правила рыболовства 2027 – проект для проверки правлением.",
+  "uk": "Правила риболовлі 2027 – проєкт для розгляду правлінням.",
+  "ar": "قواعد الصيد لعام 2027 – مسودة لمراجعة مجلس الإدارة."
+};
+  for (const [lang, text] of Object.entries(headlines)) window.STORTRASK_I18N[lang].published = text;
+  Object.assign(window.STORTRASK_I18N.fi, {
+  "rules_review_notice": "Hallituksen tarkistusluonnos 30.12.2026 – ei vielä hyväksytty julkaistavaksi.",
+  "ice_only": "Vain jäältä pilkittäessä, yksi lisävapa kalastajaa kohti. Ei lisää kiintiötä.",
+  "fee_notice": "Kalastonhoitomaksu on erillinen.",
+  "fee_url": "https://www.eraluvat.fi/kalastus/kalastusmaksut-ja-luvatt/kalastonhoitomaksu",
+  "r4p": "Pidä Storträskin lupa ja tarvittaessa kalastonhoitomaksun tosite mukana. Todista henkilöllisyytesi pyydettäessä.",
+  "zone_text": "Etelärannalla kalastus on kielletty puissa olevin tauluin merkityllä alueella. Telttailu on kielletty lammen ympäristössä. Kartan punainen testirajaus on vahvistamaton – noudata maastossa olevia kieltotauluja.",
+  "bounds": "Kieltoalue merkitty puissa oleviin tauluihin; kartan raja tarkistetaan.",
+  "published": "Vuoden 2027 kalastusmääräykset – hallituksen tarkistusluonnos.",
+  "extra": "Vain jäältä pilkittäessä · yksi lisävapa kalastajaa kohti · ei lisää kiintiötä",
+  "personal": "Osta henkilökohtainen lupa ennen retkeä. Yksi tavallinen lupa kattaa yhden vavan ja tavallisia lupia saa ostaa useita. Valitse alkamispäivä ja kellonaika Kalakortti.comissa tai osta paperilupa Cafe Kuusijärvestä.",
+  "quotaBody": "Yksi tavallinen lupa = yksi vapa ja enintään kaksi lohensukuista kalaa. Tavallisia lupia saa ostaa useita, mutta kalastajakohtainen enimmäissaalis on neljä lohensukuista kalaa kalenterivuorokaudessa. Lisävapalupa ei kasvata kiintiötä. Pyydystä ja päästä -kalastus on kielletty, mutta lakisääteistä vapauttamisvelvollisuutta noudatetaan.",
+  "gearBody": "Yksi tavallinen lupa oikeuttaa yhden vavan käyttöön. Jäältä pilkittäessä voi ostaa lisäksi yhden lisävapaluvan kalastajaa kohti. Vapoja on valvottava ja avovedellä pidettävä enintään 10 metrin päässä. Jääkairan halkaisija vähintään 5 tuumaa (125 mm). Mäskääminen ja kelluntavälineet on kielletty.",
+  "stateBody": "Storträskin oma kalastuslupa tarvitaan kaikilta. Kalastonhoitomaksu maksetaan erikseen, jos ikä ja kalastustapa sitä edellyttävät. Valtion kalastonhoitomaksu on tästä erillinen. Se on maksettava silloin, kun kalastaja on 18–69-vuotias ja kalastustapa kuuluu maksun piiriin. Maksusta on vapautettu myös henkilö, joka täytti 65 vuotta viimeistään 31.12.2023. Maksuvelvollisella on oltava maksutosite mukana. Kalastuslaissa tarkoitetussa yhden vavan onkimisessa ja pilkkimisessä valtion maksua ei tarvita, mutta Storträskin lupa vaaditaan silti. Viehe- ja perhokalastuksessa, usean vavan onkimisessa tai pilkkimisessä sekä ootto-onginnassa maksuvelvollisen kalastajan on maksettava myös kalastonhoitomaksu.",
+  "outdated": "Kalastonhoitomaksun tarve riippuu iästä ja kalastustavasta.",
+  "firesBody": "Etelärannan nuotiopaikan ympärille puissa olevin tauluin merkityllä alueella ei saa kalastaa. Lammen ympäristössä ei saa telttailla. Käytä vain merkittyjä tulipaikkoja, noudata voimassa olevia rajoituksia ja vie roskat sekä perkuujätteet mukanasi."
+});
+})();
